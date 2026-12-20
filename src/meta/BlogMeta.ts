@@ -1,14 +1,11 @@
 import type { Metadata } from 'next';
 
 const BASE_URL = 'https://luxe-furniture-ecommerce.vercel.app';
-if (!BASE_URL) {
-  throw new Error('Missing environment variable: NEXT_PUBLIC_APP_URL');
-} ;
 
 export const BlogMeta: Metadata = {
-  title: ' Furniture trending Blogs | Luxe Furniture Design Tips & Trends',
+  title: 'Furniture & Interior Design Journal | Luxe Furniture',
   description:
-    ' Example: "Explore the latest luxury furniture trends and expert design tips for your home. Discover how to elevate your interior with Luxe Furniture insights..',
+    'Discover furniture inspiration, practical buying guides, and expert interior design tips to create a home you love.',
   metadataBase: new URL(BASE_URL),
   alternates: {
     canonical: `/blog`,
@@ -16,7 +13,7 @@ export const BlogMeta: Metadata = {
   keywords: [
     'luxury furniture trends',
     'home interior design tips',
-    '{topic-specific keyword}',
+    'furniture buying guides',
     'Faridabad home decor',
     'premium furniture care',
   ],
@@ -24,10 +21,11 @@ export const BlogMeta: Metadata = {
     index: true,
     follow: true,
   },
-  other: {
-    'article:published_time': '{YYYY-MM-DDTHH:MM:SSZ}',
-    'article:modified_time': '{YYYY-MM-DDTHH:MM:SSZ}',
-    'article:author': 'Luxe Furniture Team',
-    'article:section': '{Category}', // e.g., "Living Room"
+  openGraph: {
+    type: 'website',
+    title: 'Furniture & Interior Design Journal | Luxe Furniture',
+    description:
+      'Furniture inspiration, practical buying guides, and expert interior design tips.',
+    url: '/blog',
   },
 };

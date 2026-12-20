@@ -1,14 +1,12 @@
-import BlogContainer from "@/components/BlogComponents/BlogContainer"
-import React from 'react'
+import BlogContainer from '@/components/BlogComponents/BlogContainer';
 import { BlogMeta } from '../../../../src/meta/BlogMeta';
 
-export const metadata=BlogMeta;
-const Blog = () => {
-  return (
-    <div>
-      <BlogContainer />
-    </div>
-  )
-}
+export const metadata = BlogMeta;
 
-export default Blog
+const Blog = () => (
+  <main>
+    <BlogContainer />
+  </main>
+);
+
+export default Blog;
