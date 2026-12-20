@@ -17,11 +17,11 @@ const ProductCategoryFilter: React.FC = () => {
 	};
 
 	return (
-		<section>
-			<h2 className='text-lg md:text-xl font-semibold text-custom-4 underline'>
+		<section aria-labelledby='filter-categories'>
+			<h3 id='filter-categories' className='mb-3 text-sm font-bold text-slate-900'>
 				Categories
-			</h2>
-			<div className='space-y-2 mt-2'>
+			</h3>
+			<div className='space-y-2.5'>
 				{categories.map((category) => (
 					<ReusableCheckbox
 						key={category}

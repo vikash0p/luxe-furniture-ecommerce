@@ -11,35 +11,32 @@ type Discount = {
 	label: string;
 };
 
+const discounts: Discount[] = Array.from({ length: 7 }, (_, index) => {
+	const percentage = (index + 1) * 10;
+	return {
+		id: `discount${index + 1}`,
+		value: percentage,
+		label: `${percentage}% Discount & up`,
+	};
+});
+
 const ProductDiscount: React.FC = () => {
-	// Generate discounts dynamically
-	const discounts: Discount[] = Array.from({ length: 7 }, (_, index) => {
-		const percentage = (index + 1) * 10;
-		return {
-			id: `discount${index + 1}`,
-			value: percentage,
-			label: `${percentage}% Discount & up`,
-		};
-	});
-
-	// State for selected discount
-
 	const { filters, handleFilterChange } = useGlobalFurnitureContext();
 
 	return (
-		<section>
-			<h2 className='text-lg md:text-xl font-semibold text-custom-4 underline'>
+		<section aria-labelledby='filter-discount'>
+			<h3 id='filter-discount' className='mb-3 text-sm font-bold text-slate-900'>
 				Discount Offer
-			</h2>
+			</h3>
 			<RadioGroup
-				className='space-y-2 mt-2'
+				className='space-y-2.5'
 				value={String(filters.discount)} // Make sure the value is a string for RadioGroup
 				onValueChange={(value) => handleFilterChange('discount', Number(value))} // Convert value back to number
 			>
 				{discounts.map((discount) => (
-					<div key={discount.id} className='flex items-center space-x-2'>
+					<div key={discount.id} className='flex items-center gap-2.5'>
 						<RadioGroupItem value={String(discount.value)} id={discount.id} />
-						<Label htmlFor={discount.id} className='font-serif font-medium'>
+						<Label htmlFor={discount.id} className='cursor-pointer text-sm font-medium text-slate-600'>
 							{discount.label}
 						</Label>
 					</div>

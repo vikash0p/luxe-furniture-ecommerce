@@ -9,28 +9,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 const carouselItems = [
 	{
 		image: '/carousel/slider1.jpeg',
-		title: 'Discover Timeless Elegance',
-		subtitle: 'Exclusive Jewelry Collection',
+		title: 'Discover Timeless Interiors',
+		subtitle: 'Curated Furniture Collection',
 		description:
-			'Unveil the artistry of our handpicked jewelry. Designed for moments that last forever.',
+			'Thoughtfully designed furniture for spaces that feel distinctly yours.',
 		buttonText: 'Shop Now',
 		link: '/products',
 	},
 	{
 		image: '/carousel/slider2.jpeg',
-		title: 'Luxury Redefined',
+		title: 'Comfort, Reimagined',
 		subtitle: 'Crafted with Perfection',
 		description:
-			'Indulge in jewelry that speaks of sophistication and grandeur. Perfect for every occasion.',
+			'Premium materials, refined proportions, and everyday comfort in one collection.',
 		buttonText: 'Shop Now',
 		link: '/products',
 	},
 	{
 		image: '/carousel/slider3.jpeg',
-		title: 'The Essence of Beauty',
-		subtitle: 'Jewels That Shine Bright',
+		title: 'Make Every Room Yours',
+		subtitle: 'Modern Living Essentials',
 		description:
-			'Elevate your style with our exclusive range of dazzling jewelry pieces.',
+			'Elevate your home with statement pieces built for modern living.',
 		buttonText: 'Shop Now',
 		link: '/products',
 	},
@@ -38,6 +38,8 @@ const carouselItems = [
 
 export default function CustomCarousel() {
 	const [currentSlide, setCurrentSlide] = useState(0);
+	const [isPaused, setIsPaused] = useState(false);
+	const [isDocumentHidden, setIsDocumentHidden] = useState(false);
 
 	const nextSlide = useCallback(() => {
 		setCurrentSlide((prev) => (prev + 1) % carouselItems.length);
@@ -54,9 +56,19 @@ export default function CustomCarousel() {
 	}, []);
 
 	useEffect(() => {
-		const timer = setInterval(nextSlide, 6000);
-		return () => clearInterval(timer);
-	}, [nextSlide]);
+		const updateDocumentVisibility = () => setIsDocumentHidden(document.hidden);
+		updateDocumentVisibility();
+		document.addEventListener('visibilitychange', updateDocumentVisibility);
+		return () => document.removeEventListener('visibilitychange', updateDocumentVisibility);
+	}, []);
+
+	useEffect(() => {
+		if (isPaused || isDocumentHidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			return;
+		}
+		const timer = window.setInterval(nextSlide, 7000);
+		return () => window.clearInterval(timer);
+	}, [isPaused, isDocumentHidden, nextSlide]);
 
 	const currentItem = useMemo(
 		() => carouselItems[currentSlide],
@@ -65,10 +77,14 @@ export default function CustomCarousel() {
 
 	return (
     <div
-      className="relative h-[250px] w-full overflow-hidden rounded-xl sm:h-[400px] md:h-[500px] lg:h-[85vh]"
+      className="relative h-[520px] w-full overflow-hidden sm:h-[560px] lg:h-[650px]"
       role="region"
-      aria-label="Jewelry image carousel"
-      aria-live="polite"
+      aria-label="Furniture collection carousel"
+      aria-live="off"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
     >
       {/* Slide Transition */}
       <AnimatePresence mode="wait">
@@ -78,7 +94,7 @@ export default function CustomCarousel() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -50 }}
           transition={{ duration: 0.5 }}
-          className="absolute inset-0 h-[700px] w-full"
+          className="absolute inset-0 w-full"
         >
           <Image
             src={currentItem.image}
@@ -86,41 +102,29 @@ export default function CustomCarousel() {
             fill
             className="-z-30 object-cover object-center"
             priority
-            sizes="(min-width: 740px) 100vw, 686px"
-            quality={100}
+            sizes="100vw"
+            quality={78}
             loading="eager"
           />
 
           {/* Overlay Content */}
-          <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-between rounded-xl bg-black/40 px-6 py-10 backdrop-blur-sm lg:flex-row">
-            <div className="space-y-1 text-center text-white md:space-y-4 lg:w-1/2 lg:text-left">
-              <h2 className="text-lg font-semibold text-white lg:text-xl">
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-transparent" />
+          <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-6 sm:px-10 lg:px-8">
+            <div className="max-w-xl space-y-5 text-white">
+              <p className="text-sm font-bold uppercase tracking-[0.24em] text-white/75">
                 {currentItem.subtitle}
-              </h2>
-              <h1 className="text-2xl font-bold md:text-4xl lg:text-5xl">{currentItem.title}</h1>
-              <p className="max-w-lg text-base lg:text-lg">{currentItem.description}</p>
+              </p>
+              <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-7xl">{currentItem.title}</h1>
+              <p className="max-w-lg text-base leading-7 text-white/80 sm:text-lg">{currentItem.description}</p>
 
-              <div className="">
+              <div className="pt-2">
                 <Link
-                  className="bg-custom-1 px-4 py-2 text-white hover:bg-pink-600"
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-7 text-sm font-bold text-white shadow-xl shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-custom-1"
                   href={currentItem.link}
                 >
                   {currentItem.buttonText}
                 </Link>
               </div>
-            </div>
-            {/* Optional preview image */}
-            <div className="relative hidden h-[60vh] w-1/2 lg:block">
-              <Image
-                src={currentItem.image}
-                alt={currentItem.title}
-                fill
-                className="object-contain"
-                priority
-                sizes="351px"
-                quality={100}
-                loading="eager"
-              />
             </div>
           </div>
         </motion.div>
@@ -136,8 +140,8 @@ export default function CustomCarousel() {
             aria-label={`Go to slide ${i + 1}`}
             role="button"
             tabIndex={0}
-            className={`h-6 w-6 border border-white rounded-full transition-all duration-300 ${
-              i === currentSlide ? 'bg-custom-1' : 'bg-black'
+            className={`h-2.5 w-2.5 rounded-full border border-white/70 transition-all duration-300 ${
+              i === currentSlide ? 'w-8 bg-white' : 'bg-white/40'
             }`}
           />
         ))}

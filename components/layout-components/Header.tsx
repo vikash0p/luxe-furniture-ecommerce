@@ -21,11 +21,10 @@ import PriceComponent from '../globalComponent/PriceComponent';
 
 const Header: React.FC = () => {
 	const user = useAppSelector((state: RootState) => state.auth.user);
-	const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 	const [isHovering, setIsHovering] = useState(false);
 
-	const { data } = useGetCartQuery(user?._id ?? '');
-	const { data: wishlist } = useGetWishlistQuery(user?._id ?? '');
+	const { data } = useGetCartQuery(user?._id ?? '', { skip: !user });
+	const { data: wishlist } = useGetWishlistQuery(user?._id ?? '', { skip: !user });
 
 	const wishlistCount = wishlist?.items?.length || 0;
 
@@ -33,8 +32,8 @@ const Header: React.FC = () => {
 
 	return (
 		<header
-			className='h-12 bg-custom-3 shadow-sm border-b border-purple-500/20 hidden lg:block'
-			onClick={() => setIsHovering(false)}
+			className='h-11 bg-slate-950 shadow-sm border-b border-white/10 hidden lg:block'
+			onMouseLeave={() => setIsHovering(false)}
 		>
 			<div className='flex justify-between items-center max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8'>
 				{/* Left Section: Contact Information */}
@@ -69,14 +68,17 @@ const Header: React.FC = () => {
 
 					<div className='hidden lg:flex items-center space-x-4'>
 						{/* User Menu */}
-						<div className='relative' onMouseEnter={() => setIsHovering(true)}>
+						<div
+							className='relative'
+							onMouseEnter={() => setIsHovering(true)}
+						>
 							{user ? (
 								<>
 									<button
 										className='flex items-center space-x-1 text-purple-100 hover:text-white transition-colors duration-200'
 										aria-haspopup='true'
 										aria-expanded={isHovering}
-										onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+										onClick={() => setIsHovering((open) => !open)}
 									>
 										<User className='h-4 w-4' />
 										<span className='text-sm font-medium max-w-[120px] truncate'>

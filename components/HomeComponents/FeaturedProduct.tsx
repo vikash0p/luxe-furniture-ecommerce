@@ -22,9 +22,7 @@ const renderLoading = () => (
 		if (!data?.products || data.products.length === 0)
 			return <ErrorFeaturedProduct />;
 
-		const featured = [...data.products]
-			.sort(() => Math.random() - 0.5)
-			.slice(0, 4);
+		const featured = data.products.slice(0, 4);
 
 		return featured.map((product: Product) => (
 			<CardFeaturedProduct key={product._id} product={product} />

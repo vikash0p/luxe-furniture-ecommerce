@@ -17,11 +17,11 @@ const ProductMaterialFilter: React.FC = () => {
 	};
 
 	return (
-		<section>
-			<h2 className='text-lg md:text-xl font-semibold text-custom-4 underline'>
+			<section aria-labelledby='filter-materials'>
+				<h3 id='filter-materials' className='mb-3 text-sm font-bold text-slate-900'>
 				Material
-			</h2>
-			<div className='space-y-2 mt-2'>
+				</h3>
+				<div className='space-y-2.5'>
 				{materials.map((material) => (
 					<ReusableCheckbox
 						key={material}

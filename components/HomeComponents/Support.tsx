@@ -15,28 +15,28 @@ const supportData = [
     title: "Free Delivery",
     description:
       "Enjoy free worldwide delivery on all orders with no hidden fees.",
-    icon: <FaShippingFast className="text-6xl text-blue-500 mx-auto mb-4" />,
+    icon: <FaShippingFast className="text-3xl text-primary" />,
   },
   {
     id: 2,
     title: "Cashback",
     description:
       "Get cashback offers on select products, saving money with every purchase.",
-    icon: <FaDollarSign className="text-6xl text-green-500 mx-auto mb-4" />,
+    icon: <FaDollarSign className="text-3xl text-emerald-600" />,
   },
   {
     id: 3,
     title: "Premier Quality",
     description:
       "Experience top-tier craftsmanship and durable materials for long-lasting satisfaction.",
-    icon: <FaStar className="text-6xl text-yellow-500 mx-auto mb-4" />,
+    icon: <FaStar className="text-3xl text-amber-500" />,
   },
   {
     id: 4,
     title: "24/7 Support",
     description:
       "Round-the-clock customer service available to assist with any concerns.",
-    icon: <FaHeadset className="text-6xl text-red-500 mx-auto mb-4" />,
+    icon: <FaHeadset className="text-3xl text-sky-600" />,
   },
 ];
 
@@ -47,13 +47,13 @@ const cardVariants = {
 
 const Support = () => {
   return (
-    <section className="pb-20 px-4">
+    <section className="py-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight text-slate-950 mb-10">
           Why Shop With Us?
         </h2>
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
           initial="hidden"
           animate="visible"
           viewport={{ once: true }}
@@ -62,15 +62,15 @@ const Support = () => {
             <motion.div
               key={item.id}
               variants={cardVariants}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ y: -4 }}
               whileTap={{ scale: 0.98 }}
-              className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-gray-200 text-center focus-within:ring-4 focus-within:ring-blue-200"
+              className="w-full bg-white p-6 rounded-2xl border border-slate-200/80 text-left hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,23,42,.08)] transition-all duration-300"
               tabIndex={0}
               role="article"
               aria-label={item.title}
             >
-              {item.icon}
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50">{item.icon}</div>
+              <h3 className="text-lg font-bold text-slate-950 mb-2">
                 {item.title}
               </h3>
               <p className="text-gray-600 text-base">{item.description}</p>

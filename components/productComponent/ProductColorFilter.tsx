@@ -14,33 +14,30 @@ export default function ProductColorFilter() {
 			? [...(filters.color || []), color]
 			: (filters.color || []).filter((item) => item !== color);
 		handleFilterChange('color', updatedValue);
-		// window.scrollTo({
-		//   top:200 ,
-		//   behavior: "smooth",
-		// });
 	};
 
 	return (
-		<fieldset className='space-y-4'>
-			<legend className='text-lg md:text-xl font-bold text-custom-4 underline space-y-2'>
-				Choose Colors
+		<fieldset className='space-y-3'>
+			<legend className='mb-3 text-sm font-bold text-slate-900'>
+				Color
 			</legend>
-			<div className='flex flex-wrap gap-2'>
+			<div className='flex flex-wrap gap-2.5'>
 				{color.map((color) => (
 					<div
 						key={color}
-						className='flex flex-col items-center gap-2 cursor-pointer'
+						className='flex cursor-pointer flex-col items-center gap-1.5'
 					>
 						<Checkbox
 							id={color}
 							checked={filters.color?.includes(color) || false}
 							onCheckedChange={(checked) => handleColorChange(color, !!checked)}
-							className='size-6 shadow-none'
+							className='size-7 rounded-full border-2 border-slate-300 shadow-sm data-[state=checked]:border-primary data-[state=checked]:ring-2 data-[state=checked]:ring-primary/20'
 							style={{ backgroundColor: color }}
+							aria-label={`Filter by ${color} color`}
 						/>
 						<Label
 							htmlFor={color}
-							className='text-sm font-medium text-gray-700 sr-only'
+							className='sr-only text-xs font-medium text-slate-600'
 						>
 							{color}
 						</Label>

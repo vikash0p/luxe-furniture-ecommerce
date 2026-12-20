@@ -1,4 +1,12 @@
-import React, { createContext, Suspense, useContext, useState } from 'react';
+import React, {
+	createContext,
+	Suspense,
+	useCallback,
+	useContext,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { fetchFurnitureProduct } from '@/src/services/proudctApi';
 import {
@@ -20,6 +28,11 @@ export const FurnitureProviderComponent = ({
 	const searchParams = useSearchParams();
 
 	const [filters, setFilters] = useState<ProductsParams>({});
+	const urlParamsRef = useRef(new URLSearchParams(searchParams.toString()));
+
+	useEffect(() => {
+		urlParamsRef.current = new URLSearchParams(searchParams.toString());
+	}, [searchParams]);
 
 	const { data, isFetching, isError, error }: UseQueryResult<ProductResponse> =
 		useQuery({
@@ -28,13 +41,13 @@ export const FurnitureProviderComponent = ({
 			staleTime: 0,
 		});
 
-	const handleFilterChange = (
+	const handleFilterChange = useCallback((
 		key: keyof ProductsParams,
 		value: string | number | string[]
 	) => {
-		setFilters({ ...filters, [key]: value });
+		setFilters((currentFilters) => ({ ...currentFilters, [key]: value }));
 
-		const params = new URLSearchParams(searchParams);
+		const params = new URLSearchParams(urlParamsRef.current);
 
 		// If the value is present, set the key-value pair; otherwise, remove the key
 		if (value) {
@@ -42,10 +55,11 @@ export const FurnitureProviderComponent = ({
 		} else {
 			params.delete(key);
 		}
+		urlParamsRef.current = params;
 
 		// Update the URL without scrolling
 		replace(`${pathname}?${params.toString()}`, { scroll: false });
-	};
+	}, [pathname, replace]);
 
 	const resetFilters = () => {
 		setFilters({});

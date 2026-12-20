@@ -15,9 +15,9 @@ const DesktopNavbar:React.FC<DesktopNavbarProps> = ({ getLinkClass })=> {
 		<div className='max-w-7xl mx-auto flex flex-row items-center justify-between '>
 			<Link
 				href='/'
-				className={`text-2xl md:text-3xl lg:text-4xl font-bold text-[#0D0E43] ${josefinSans.className}`}
+				className={`text-2xl md:text-3xl lg:text-[2rem] font-bold tracking-tight text-slate-950 ${josefinSans.className}`}
 			>
-				Luxe
+				Luxe<span className="text-primary">.</span>
 			</Link>
 
 			{/* Center: Desktop Navigation */}

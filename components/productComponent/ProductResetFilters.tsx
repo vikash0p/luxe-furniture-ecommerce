@@ -10,7 +10,15 @@ const ProductResetFilters = () => {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
 		ToastSuccess('Filters Reset Successfully');
 	};
-	return <Button onClick={resetFiltersHandler}>Reset Filters</Button>;
+	return (
+		<Button
+			variant='outline'
+			onClick={resetFiltersHandler}
+			className='w-full border-slate-300 font-semibold text-slate-700 hover:border-primary hover:bg-primary/5 hover:text-primary'
+		>
+			Reset all filters
+		</Button>
+	);
 };
 
 export default ProductResetFilters;

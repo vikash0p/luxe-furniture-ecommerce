@@ -173,25 +173,11 @@ const MobileNavbar = ({ scrollActive }: { scrollActive: boolean }) => {
 									>
 										<motion.div
 											className='flex items-center flex-row'
-											whileHover={{
-												x: [0, 2, 0],
-												transition: {
-													duration: 0.6,
-													repeat: Infinity,
-													repeatType: 'reverse',
-												},
-											}}
+											whileHover={{ x: 2 }}
 										>
 											<span className='text-md font-semibold text-nowrap'>Sign in</span>
 											<motion.span
-												animate={{
-													x: [0, 3, 0],
-												}}
-												transition={{
-													duration: 1.5,
-													repeat: Infinity,
-													ease: 'easeInOut',
-												}}
+												animate={{ x: 0 }}
 											>
 												<ChevronRight
 													size={18}
@@ -207,11 +193,7 @@ const MobileNavbar = ({ scrollActive }: { scrollActive: boolean }) => {
 				</AnimatePresence>
 
 				<motion.div
-					whileHover={{
-						scale: 1.1,
-						rotate: [0, 5, -5, 0],
-						transition: { duration: 0.4 },
-					}}
+					whileHover={{ scale: 1.05 }}
 					whileTap={{
 						scale: 0.9,
 						transition: { duration: 0.1 },
@@ -222,18 +204,9 @@ const MobileNavbar = ({ scrollActive }: { scrollActive: boolean }) => {
 						className='p-1.5 relative transition-colors'
 						aria-label='View shopping cart'
 					>
-						<motion.div
-							animate={{
-								y: [0, -2, 0],
-							}}
-							transition={{
-								duration: 2,
-								repeat: Infinity,
-								ease: 'easeInOut',
-							}}
-						>
+						<div>
 							<ShoppingCart className='h-6 w-6' />
-						</motion.div>
+						</div>
 						{cartCount > 0 && (
 							<motion.span
 								className='absolute top-5 -right-6 bg-purple-500 text-white text-[8px] h-4 w-4 rounded-full flex items-center justify-center'

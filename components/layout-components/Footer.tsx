@@ -1,163 +1,79 @@
-import { Input } from '@/components/ui/input';
 import { Link } from 'next-view-transitions';
-import BaseButton from "../utils-components/button-components/BaseButton";
-import { useState } from "react";
-import { ToastError, ToastSuccess } from "@/src/utils/ReactToastify";
-import {Instagram,Linkedin,Youtube,Twitter} from '@/src/icons/lucideIcons'
+import { Mail, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
 
-export default function FooterV2() {
-	const[email,setEmail]=useState('');
-const newSellerFunHandler = (e: React.FormEvent<HTMLFormElement>) => {
-	e.preventDefault();
-	if(email){
-		ToastSuccess('Subscribed successfully!');
-	}else{
-		ToastError('Please enter a valid email address.');
-	}
-	setEmail('');
-};
+export default function Footer() {
+  const [email, setEmail] = useState('');
 
-	return (
-		<footer className=' w-full bg-white'>
-			<section className='max-w-7xl m-auto'>
-				<div className='container px-4 py-16 md:px-6'>
-					<div className='grid gap-8 md:grid-cols-2 lg:grid-cols-4'>
-						<div className='space-y-4'>
-							<div className='flex items-center space-x-2'>
-								<span className='text-3xl font-bold'>Luxe</span>
-							</div>
-							<p className='text-sm '>
-								Trusted in more than 100 countries & 5 million customers. Have
-								any query? contact us we are here for you.
-							</p>
-							<div className='flex space-x-4'>
-								<Link
-									href='#'
-									className='rounded-full bg-white p-2 hover:bg-white/90'
-								>
-									<Twitter className='h-4 w-4 text-primary' />
-									<span className='sr-only'>Twitter</span>
-								</Link>
-								<Link
-									href='#'
-									className='rounded-full bg-white p-2 hover:bg-white/90'
-								>
-									<Instagram className='h-4 w-4 text-primary' />
-									<span className='sr-only'>Instagram</span>
-								</Link>
-								<Link
-									href='#'
-									className='rounded-full bg-white p-2 hover:bg-white/90'
-								>
-									<Linkedin className='h-4 w-4 text-primary' />
-									<span className='sr-only'>LinkedIn</span>
-								</Link>
-								<Link
-									href='#'
-									className='rounded-full bg-white p-2 hover:bg-white/90'
-								>
-									<Youtube className='h-4 w-4 text-primary' />
-									<span className='sr-only'>YouTube</span>
-								</Link>
-							</div>
-						</div>
-						<div className='space-y-4'>
-							<h3 className='text-lg font-bold'>Get In Touch</h3>
-							<div className='space-y-2 text-sm'>
-								<p>support@pagedone.com</p>
-								<p>+91 945 658 3256</p>
-								<p>61-A, Elm street, Gujarat, India.</p>
-							</div>
-						</div>
-						<div className='grid grid-cols-2 gap-4 sm:grid-cols-2'>
-							<div className='space-y-4'>
-								<h3 className='text-lg font-bold'>Quick Links</h3>
-								<nav className='flex flex-col space-y-2 text-sm'>
-									<Link className='hover:underline' href='#'>
-										Home
-									</Link>
-									<Link className='hover:underline' href='#'>
-										FAQs
-									</Link>
-									<Link className='hover:underline' href='#'>
-										Price Plan
-									</Link>
-									<Link className='hover:underline' href='#'>
-										Features
-									</Link>
-								</nav>
-							</div>
-							<div className='space-y-4'>
-								<h3 className='text-lg font-bold invisible'>Links</h3>
-								<nav className='flex flex-col space-y-2 text-sm'>
-									<Link className='hover:underline' href='#'>
-										Careers
-									</Link>
-									<Link className='hover:underline' href='#'>
-										About
-									</Link>
-									<Link className='hover:underline' href='#'>
-										Contact
-									</Link>
-									<Link className='hover:underline' href='#'>
-										Products
-									</Link>
-								</nav>
-							</div>
-						</div>
-						<div className='space-y-4'>
-							<h3 className='text-lg font-bold'>Newsletter</h3>
-							<form className='space-y-2' onSubmit={newSellerFunHandler}>
-								<Input
-									className=' placeholder:text-custom-4 border border-primary focus:outline-none focus:ring-0  '
-									placeholder='Enter email..'
-									type='email'
-									name='email'
-									value={email}
-									onChange={(e)=>setEmail(e.target.value)}
-								/>
-								<BaseButton
-								type="submit"
-								variant="default"
-								size="default"
-								baseChildren="Subscribe"
-								ariaLabel="Subscribe to newsletter"
-								className="w-full"
+  const subscribe = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!email.trim()) {
+      ToastError('Please enter a valid email address.');
+      return;
+    }
+    ToastSuccess('Subscribed successfully!');
+    setEmail('');
+  };
 
-								/>
+  return (
+    <footer className="mt-20 border-t border-white/10 bg-slate-950 text-slate-300">
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_.8fr_1.2fr]">
+          <div>
+            <Link href="/" className="text-3xl font-bold text-white" aria-label="Luxe Furniture home">
+              Luxe<span className="text-primary">.</span>
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
+              Thoughtfully curated furniture for beautiful, comfortable spaces.
+            </p>
+          </div>
 
-							</form>
-						</div>
-					</div>
-				</div>
-				<div className='border-t border-white/10 '>
-					<div className='container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-center text-sm text-gray-600 md:h-16 md:flex-row md:py-0'>
-					<p className='text-gray-700'>
-							© {new Date().getFullYear()} Luxe. All rights reserved.
-						</p>
-						<div className='flex flex-wrap items-center gap-4'>
-							<a
-								href='/privacy-policy'
-								className='hover:text-black transition-colors duration-200'
-							>
-								Privacy Policy
-							</a>
-							<a
-								href='/terms'
-								className='hover:text-black transition-colors duration-200'
-							>
-								Terms of Service
-							</a>
-							<a
-								href='/contact'
-								className='hover:text-black transition-colors duration-200'
-							>
-								Contact
-							</a>
-						</div>
-					</div>
-				</div>
-			</section>
-		</footer>
-	);
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Explore</h2>
+            <nav className="mt-5 flex flex-col gap-3 text-sm" aria-label="Footer navigation">
+              <Link href="/" className="transition hover:text-white">Home</Link>
+              <Link href="/products" className="transition hover:text-white">Products</Link>
+              <Link href="/about" className="transition hover:text-white">About us</Link>
+              <Link href="/blog" className="transition hover:text-white">Journal</Link>
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Support</h2>
+            <nav className="mt-5 flex flex-col gap-3 text-sm" aria-label="Support navigation">
+              <Link href="/contact" className="transition hover:text-white">Contact</Link>
+              <Link href="/cart" className="transition hover:text-white">Shopping cart</Link>
+              <Link href="/wishlist" className="transition hover:text-white">Wishlist</Link>
+              <Link href="/orders" className="transition hover:text-white">Track order</Link>
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Stay inspired</h2>
+            <p className="mt-5 text-sm leading-6 text-slate-400">Get new arrivals and interior ideas in your inbox.</p>
+            <form onSubmit={subscribe} className="mt-5 flex rounded-xl border border-white/10 bg-white/5 p-1 focus-within:border-primary">
+              <label htmlFor="footer-email" className="sr-only">Email address</label>
+              <input id="footer-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" className="min-w-0 flex-1 bg-transparent px-3 text-sm text-white outline-none placeholder:text-slate-500" />
+              <button type="submit" className="rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition hover:bg-custom-1">Join</button>
+            </form>
+            <div className="mt-5 space-y-2 text-xs text-slate-400">
+              <a href="mailto:Vikash752200@gmail.com" className="flex items-center gap-2 hover:text-white"><Mail className="h-3.5 w-3.5" /> Vikash752200@gmail.com</a>
+              <span className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> +91 844 892 5560</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <p>© {new Date().getFullYear()} Luxe Furniture. All rights reserved.</p>
+          <div className="flex gap-5">
+            <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
+            <Link href="/terms" className="hover:text-white">Terms</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

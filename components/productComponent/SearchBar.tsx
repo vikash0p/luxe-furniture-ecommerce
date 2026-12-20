@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, memo } from "react";
 import { Search } from 'lucide-react';
 import { useGlobalFurnitureContext } from '@/src/context/FurnitureContext';
 import { useRouter } from 'next/navigation';
@@ -28,7 +28,7 @@ const SearchBar = () => {
 
 	return (
 		<form
-			className=' flex items-center h-10 rounded-lg w-full  bg-white border border-pink-600 overflow-hidden transition-all duration-300 focus-within:shadow-lg'
+			className='flex items-center h-10 rounded-xl w-full  bg-white border border-pink-600 overflow-hidden transition-all duration-300 focus-within:shadow-lg '
 			onSubmit={handleSubmit}
 		>
 			<label htmlFor='search' className='sr-only'>
@@ -40,7 +40,7 @@ const SearchBar = () => {
 				id='search'
 				value={query}
 				onChange={(e) => setQuery(e.target.value)}
-				className='flex-1 h-full border-0 py-2 px-4 text-sm text-gray-700 placeholder-gray-700 placeholder:text-base focus:ring-0 focus:outline-none focus:border-transparent'
+				className='flex-1 h-full border-0 py-2 px-4 text-sm text-gray-700 placeholder-gray-700 placeholder:text-base focus:ring-0 focus:outline-none focus:border-transparent rounded-md'
 				placeholder='Search for furniture...'
 				required
 				aria-label='Search for furniture'
@@ -59,4 +59,4 @@ const SearchBar = () => {
 	);
 };
 
-export default SearchBar;
+export default memo(SearchBar);

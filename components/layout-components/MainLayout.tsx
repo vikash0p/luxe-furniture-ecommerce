@@ -28,7 +28,7 @@ const MainLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
 					<FurnitureProvider>
 						<Header />
 						<Navbar />
-						<div className=' lg:hidden p-1 md:p-2'>
+						<div className='lg:hidden px-4 pb-3'>
 							<SearchBar />
 						</div>
 						<main>{children}</main>

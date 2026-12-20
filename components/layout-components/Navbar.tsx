@@ -21,8 +21,8 @@ const Navbar = () => {
 		<nav
 			className={`w-full px-4 md:px-6 sticky top-0 transition-all duration-300 z-40 ${
 				scrollActive
-					? 'bg-gray-100 shadow-md backdrop-blur-md border-b border-gray-200 py-3'
-					: 'bg-transparent py-3'
+					? 'bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,.08)] backdrop-blur-xl border-b border-slate-200/80 py-3'
+					: 'bg-white/90 backdrop-blur-lg border-b border-slate-100 py-3'
 			}`}
 		>
 			{!matches ? (

@@ -18,14 +18,14 @@ const ReusableCheckbox: React.FC<ReusableCheckboxProps> = ({
   onCheckedChange,
 }) => {
   return (
-    <div className="flex items-center space-x-2">
+    <div className="group flex items-center gap-2.5 rounded-md py-0.5">
       <Checkbox
         id={id}
         checked={checked}
         onCheckedChange={onCheckedChange}
         value={name}
       />
-      <Label htmlFor={id} className=" font-medium font-serif" >{name.charAt(0).toUpperCase() + name.slice(1)}</Label>
+      <Label htmlFor={id} className="cursor-pointer text-sm font-medium text-slate-600 transition-colors group-hover:text-slate-950">{name.charAt(0).toUpperCase() + name.slice(1)}</Label>
     </div>
   );
 };
