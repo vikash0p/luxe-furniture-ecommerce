@@ -1,31 +1,23 @@
-'use client';
-import React, { Fragment } from 'react';
-import dynamic from 'next/dynamic';
+import AboutHero from './AboutHero';
+import CompanyStory from './CompanyStory';
+import MissionVision from './MissionVision';
+import WhyChooseUs from './WhyChooseUs';
+import Sustainability from './Sustainability';
+import OurTeam from './OurTeam';
+import Reviews from './Reviews';
+import CTA from './CTA';
 
-const AboutHero = dynamic(() => import('./AboutHero'), { ssr: false });
-const CompanyStory = dynamic(() => import('./CompanyStory'), { ssr: false });
-const MissionVision = dynamic(() => import('./MissionVision'), { ssr: false });
-const WhyChooseUs = dynamic(() => import('./WhyChooseUs'), { ssr: false });
-const Sustainability = dynamic(() => import('./Sustainability'), {
-	ssr: false,
-});
-const OurTeam = dynamic(() => import('./OurTeam'), { ssr: false });
-const Reviews = dynamic(() => import('./Reviews'), { ssr: false });
-const CTA = dynamic(() => import('./CTA'), { ssr: false });
-
-const AboutContainer: React.FC = () => {
-	return (
-		<Fragment>
-			<AboutHero />
-			<CompanyStory />
-			<MissionVision />
-			<WhyChooseUs />
-			<Sustainability />
-			<OurTeam />
-			<Reviews />
-			<CTA />
-		</Fragment>
-	);
-};
+const AboutContainer = () => (
+	<>
+		<AboutHero />
+		<CompanyStory />
+		<MissionVision />
+		<WhyChooseUs />
+		<Sustainability />
+		<OurTeam />
+		<Reviews />
+		<CTA />
+	</>
+);
 
 export default AboutContainer;

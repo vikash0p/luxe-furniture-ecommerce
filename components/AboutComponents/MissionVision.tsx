@@ -1,20 +1,19 @@
-'use client';
-import React from 'react';
-
-const MissionVision: React.FC = () => {
+const MissionVision = () => {
 	return (
-		<section className='py-16 px-6 bg-gray-50'>
-			<div className='max-w-6xl mx-auto text-center'>
-				<h2 className='text-4xl font-bold text-gray-800 mb-8'>
+		<section className='bg-stone-50 px-6 py-20 sm:px-8'>
+			<div className='mx-auto max-w-7xl text-center'>
+				<p className='text-xs font-bold uppercase tracking-[0.2em] text-primary'>What guides us</p>
+				<h2 className='mb-10 mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl'>
 					Our Mission & Vision
 				</h2>
 
-				<div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+				<div className='grid grid-cols-1 gap-5 text-left md:grid-cols-2'>
 					{/* Mission Card */}
-					<div className='bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300'>
-						<div className='flex justify-center'>
+					<div className='rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg sm:p-9'>
+						<div className='flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10'>
 							<svg
-								className='w-12 h-12 text-primary'
+								className='h-7 w-7 text-primary'
+								aria-hidden='true'
 								fill='none'
 								stroke='currentColor'
 								viewBox='0 0 24 24'
@@ -28,10 +27,10 @@ const MissionVision: React.FC = () => {
 								></path>
 							</svg>
 						</div>
-						<h3 className='text-2xl font-semibold text-gray-800 mt-6'>
+						<h3 className='mt-5 text-xl font-bold text-slate-900'>
 							Our Mission
 						</h3>
-						<p className='mt-4 text-lg text-gray-600'>
+						<p className='mt-3 text-base leading-7 text-slate-600'>
 							Our mission is to create elegant, durable, and sustainable
 							furniture that enhances every home. We strive to deliver
 							exceptional quality and design that inspires and enriches the
@@ -40,10 +39,11 @@ const MissionVision: React.FC = () => {
 					</div>
 
 					{/* Vision Card */}
-					<div className='bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300'>
-						<div className='flex justify-center'>
+					<div className='rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg sm:p-9'>
+						<div className='flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10'>
 							<svg
-								className='w-12 h-12 text-primary'
+								className='h-7 w-7 text-primary'
+								aria-hidden='true'
 								fill='none'
 								stroke='currentColor'
 								viewBox='0 0 24 24'
@@ -57,10 +57,10 @@ const MissionVision: React.FC = () => {
 								></path>
 							</svg>
 						</div>
-						<h3 className='text-2xl font-semibold text-gray-800 mt-6'>
+						<h3 className='mt-5 text-xl font-bold text-slate-900'>
 							Our Vision
 						</h3>
-						<p className='mt-4 text-lg text-gray-600'>
+						<p className='mt-3 text-base leading-7 text-slate-600'>
 							Our vision is to become a global leader in sustainable furniture
 							design, setting new standards for innovation, quality, and
 							environmental responsibility. We aim to create a world where every
@@ -70,8 +70,8 @@ const MissionVision: React.FC = () => {
 				</div>
 
 				{/* Additional Information */}
-				<div className='mt-12'>
-					<p className='text-lg text-gray-600'>
+				<div className='mx-auto mt-10 max-w-3xl'>
+					<p className='text-base leading-7 text-slate-600'>
 						At our core, we believe in the power of design to transform spaces
 						and lives. Join us on our journey to create a better future, one
 						piece of furniture at a time.
