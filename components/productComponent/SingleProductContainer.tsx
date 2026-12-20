@@ -1,46 +1,92 @@
 'use client';
+import dynamic from 'next/dynamic';
 import useFurnitureSingeProductHook from '@/src/hooks/useFurnitureSingeProductHook';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import SingleProductCard from './SingleProductCard';
 import LoadingSingleProduct from '../utils-components/loading-components/LoadingSingleProduct';
-import ProductSingleInformation from './ProductSingleInformation';
-import ReviewForm from '../utils-components/form-components/ReviewForm';
 import LoadingProductSingleInformation from '../utils-components/loading-components/LoadingProductSingleInformation';
 import LoadingReviewForm from '../utils-components/loading-components/LoadingReviewForm';
 import { useRouter } from 'next/navigation';
 import { Button } from '../ui/button';
 
-const SingleProductContainer = ({ id }: { id: string }) => {
-	const { data, isError, isFetching } = useFurnitureSingeProductHook(id);
-	const router = useRouter();
+const ProductSingleInformation = dynamic(() => import('./ProductSingleInformation'), {
+	loading: () => <LoadingProductSingleInformation />,
+});
+const ReviewForm = dynamic(() => import('../utils-components/form-components/ReviewForm'), {
+	loading: () => <LoadingReviewForm />,
+});
 
-	// Error State
-	if (isError) {
+const SingleProductContainer = ({ id }: { id: string }) => {
+	const { data, isError, isFetching, retryProduct } = useFurnitureSingeProductHook(id);
+	const router = useRouter();
+	const isInitialLoading = isFetching && !data;
+	const [showReviews, setShowReviews] = useState(false);
+	const reviewSectionRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (showReviews || !data?.product?._id || !reviewSectionRef.current) return;
+		if (typeof IntersectionObserver === 'undefined') {
+			setShowReviews(true);
+			return;
+		}
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setShowReviews(true);
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: '350px 0px' }
+		);
+		observer.observe(reviewSectionRef.current);
+		return () => observer.disconnect();
+	}, [data?.product?._id, showReviews]);
+
+	if (isError && !data) {
 		return (
-			<div className='flex justify-center items-center  flex-col gap-5 py-20'>
-				<p className='text-red-500 font-semibold text-2xl'>
-					Something went wrong!
-				</p>
-				<Button onClick={() => router.push('/products')}>Products</Button>
+			<div className='flex min-h-[50vh] flex-col items-center justify-center gap-4 px-5 py-16 text-center' role='alert'>
+				<h2 className='text-xl font-bold text-slate-900'>We couldn’t load this product</h2>
+				<p className='max-w-md text-sm leading-6 text-slate-500'>Please try again, or return to the furniture collection.</p>
+				<div className='flex flex-wrap justify-center gap-3'>
+					<Button onClick={retryProduct}>Try again</Button>
+					<Button variant='outline' onClick={() => router.push('/products')}>Browse products</Button>
+				</div>
 			</div>
 		);
 	}
+
+	if (data && !data.product) {
+		return <SingleProductCard product={undefined} review={[]} />;
+	}
+
 	return (
-		<div>
-			{isFetching ? (
+		<div className='pb-8'>
+			{isInitialLoading ? (
 				<LoadingSingleProduct />
 			) : (
 				<SingleProductCard product={data?.product} review={data?.review} />
 			)}
-			{isFetching ? (
+			{isInitialLoading ? (
 				<LoadingProductSingleInformation />
 			) : (
 				<ProductSingleInformation product={data?.product} />
 			)}
-			{isFetching ? (
-				<LoadingReviewForm />
-			) : (
-				<ReviewForm productId={data?.product?._id} review={data?.review} />
+			<div ref={reviewSectionRef}>
+				{isInitialLoading ? (
+					<LoadingReviewForm />
+				) : showReviews ? (
+					<ReviewForm
+						key={data?.product?._id}
+						productId={data?.product?._id}
+						review={data?.review}
+					/>
+				) : (
+					<LoadingReviewForm />
+				)}
+			</div>
+			{isFetching && data && (
+				<p className='sr-only' role='status'>Refreshing product information</p>
 			)}
 		</div>
 	);

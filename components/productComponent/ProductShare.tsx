@@ -1,47 +1,50 @@
-import React from "react";
-import { FaInstagram, FaFacebook, FaTwitter, FaYoutube } from "react-icons/fa";
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { Check, Copy, Share2 } from 'lucide-react';
+import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
 
 const ProductShare = () => {
-  const socialLinks = [
-    {
-      href: "https://www.instagram.com",
-      label: "Share on Instagram",
-      icon: <FaInstagram size={24} className="text-pink-500" />,
-    },
-    {
-      href: "https://www.facebook.com",
-      label: "Share on Facebook",
-      icon: <FaFacebook size={24} className="text-blue-600" />,
-    },
-    {
-      href: "https://www.twitter.com",
-      label: "Share on Twitter",
-      icon: <FaTwitter size={24} className="text-blue-400" />,
-    },
-    {
-      href: "https://www.youtube.com",
-      label: "Share on YouTube",
-      icon: <FaYoutube size={24} className="text-red-600" />,
-    },
-  ];
+	const [copied, setCopied] = useState(false);
+	const [supportsShare, setSupportsShare] = useState(false);
 
-  return (
-    <div className="flex items-center space-x-2">
-      <span className="text-gray-500 font-medium">Share:</span>
-      {socialLinks.map((social, index) => (
-        <a
-          key={index}
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={social.label}
-          className=" transition-colors duration-300"
-        >
-          {social.icon}
-        </a>
-      ))}
-    </div>
-  );
+	useEffect(() => {
+		setSupportsShare(typeof navigator !== 'undefined' && !!navigator.share);
+	}, []);
+
+	const shareProduct = async () => {
+		const shareData = {
+			title: document.title,
+			url: window.location.href,
+		};
+
+		try {
+			if (navigator.share) {
+				await navigator.share(shareData);
+				return;
+			}
+
+			await navigator.clipboard.writeText(shareData.url);
+			setCopied(true);
+			ToastSuccess('Product link copied.');
+			window.setTimeout(() => setCopied(false), 2000);
+		} catch (error) {
+			if (error instanceof Error && error.name === 'AbortError') return;
+			ToastError('Could not share this product. Please try again.');
+		}
+	};
+
+	return (
+		<button
+			type='button'
+			onClick={shareProduct}
+			className='inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-primary hover:text-primary'
+			aria-label={copied ? 'Product link copied' : 'Share product'}
+		>
+			{copied ? <Check className='h-4 w-4' aria-hidden='true' /> : supportsShare ? <Share2 className='h-4 w-4' aria-hidden='true' /> : <Copy className='h-4 w-4' aria-hidden='true' />}
+			{copied ? 'Copied' : 'Share product'}
+		</button>
+	);
 };
 
 export default ProductShare;

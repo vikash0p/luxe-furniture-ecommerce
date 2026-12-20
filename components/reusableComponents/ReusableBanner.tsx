@@ -3,20 +3,24 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from 'next-view-transitions';
 const ReusableBanner = () => {
 	return (
-		<section className='w-full h-24 sm:h-32 md:h-48 lg:h-60 bg-[#F6F5FF]'>
-			<div className='max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-4 py-4 md:py-0 h-full'>
+		<section className='w-full border-b border-stone-200 bg-gradient-to-r from-stone-100 via-white to-rose-50'>
+			<div className='mx-auto flex min-h-28 max-w-7xl flex-col items-start justify-center gap-3 px-4 py-5 sm:px-6 lg:px-8'>
 				{/* Text and Heading Section */}
 				<div className='space-y-2'>
-					<h1 className='text-xl sm:text-2xl md:text-3xl font-bold text-gray-800'>
-						Welcome to our store
+					<h1 className='text-xl font-bold tracking-tight text-slate-950 sm:text-2xl md:text-3xl'>
+						Discover the details
 					</h1>
-					<div className='flex items-center gap-2 sm:gap-3 text-sm sm:text-lg text-gray-600'>
-						<Link href='/' className='hover:text-blue-500'>
+					<nav aria-label='Breadcrumb' className='flex items-center gap-2 text-sm text-slate-500'>
+						<Link href='/' className='transition-colors hover:text-primary'>
 							Home
 						</Link>
-						<ChevronRight className='text-gray-400' size={20} />
-						<span className='text-custom-1 font-medium'>Product</span>
-					</div>
+						<ChevronRight className='text-slate-400' size={16} aria-hidden='true' />
+						<Link href='/products' className='transition-colors hover:text-primary'>
+							Shop
+						</Link>
+						<ChevronRight className='text-slate-400' size={16} aria-hidden='true' />
+						<span className='font-medium text-slate-800' aria-current='page'>Product</span>
+					</nav>
 				</div>
 			</div>
 		</section>

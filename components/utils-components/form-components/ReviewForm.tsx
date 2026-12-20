@@ -31,24 +31,27 @@ const ReviewForm = ({
 	const [rating, setRating] = useState(0);
 	const [comment, setComment] = useState('');
 
-	const reverseData = review?.slice().reverse();
-	const [reviewList, setReviewList] = useState<ReviewData[]>(reverseData || []);
+	const [reviewList, setReviewList] = useState<ReviewData[]>(
+		() => review?.slice().reverse() ?? []
+	);
 
 	// Helper: Star Renderer
 	const renderStars = () =>
 		Array.from({ length: 5 }, (_, index) => {
 			const starValue = index + 1;
 			return (
-				<span
+				<button
+					type='button'
 					key={index}
-					className={`cursor-pointer text-2xl ${
+					aria-label={`Rate ${starValue} star${starValue === 1 ? '' : 's'}`}
+					aria-pressed={rating === starValue}
+					className={`text-2xl transition-colors ${
 						starValue <= rating ? 'text-orange-500' : 'text-gray-300'
 					}`}
 					onClick={() => setRating(starValue)}
-					aria-label={`Rate ${starValue} stars`}
 				>
 					{starValue <= rating ? <LiaStarSolid /> : <LiaStar />}
-				</span>
+				</button>
 			);
 		});
 
@@ -111,22 +114,19 @@ const ReviewForm = ({
 	};
 
 	return (
-		<div className='max-w-6xl mx-auto p-4 my-10'>
+		<div id='reviews' className='mx-auto my-10 max-w-7xl scroll-mt-24 space-y-6 px-4 sm:px-6 lg:px-8'>
 			{/* Add Review Form */}
-			<div className='w-full border border-gray-300 rounded-lg shadow-md bg-white p-5'>
-				<h3 className='text-lg font-semibold text-gray-800 mb-4'>
+			<div className='w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7'>
+				<h2 className='mb-5 text-lg font-bold text-slate-900'>
 					Add a Review
-				</h3>
+				</h2>
 				<form onSubmit={handleSubmit}>
 					{/* Rating Section */}
-					<div className='mb-4'>
-						<label
-							htmlFor='rating'
-							className='text-sm font-medium text-gray-600 mb-2 block'
-						>
+					<div className='mb-5'>
+						<p className='mb-2 text-sm font-medium text-slate-600' id='rating-label'>
 							Your Rating
-						</label>
-						<div id='rating' className='flex items-center gap-2'>
+						</p>
+						<div id='rating' className='flex items-center gap-1' role='group' aria-labelledby='rating-label'>
 							{renderStars()}
 						</div>
 					</div>
@@ -134,15 +134,14 @@ const ReviewForm = ({
 					{/* Comment Section */}
 					<label
 						htmlFor='review'
-						className='block text-sm font-medium text-gray-600 mb-2'
+						className='mb-2 block text-sm font-medium text-slate-600'
 					>
 						Your Review
 					</label>
 					<textarea
 						id='review'
-						cols={30}
-						rows={2}
-						className='w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none'
+						rows={4}
+						className='w-full resize-y rounded-xl border border-slate-200 p-3 text-sm text-slate-800 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10'
 						placeholder='Write your review here...'
 						value={comment}
 						onChange={(e) => setComment(e.target.value)}
@@ -150,10 +149,10 @@ const ReviewForm = ({
 					></textarea>
 
 					{/* Submit Button */}
-					<div className='flex justify-end mt-4'>
+					<div className='mt-4 flex justify-end'>
 						<button
 							type='submit'
-							className={`bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors ${
+							className={`rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-custom-1 ${
 								!rating || !comment || isPending
 									? 'opacity-50 cursor-not-allowed'
 									: ''
@@ -167,32 +166,32 @@ const ReviewForm = ({
 			</div>
 
 			{/* Display Reviews */}
-			<div className='w-full border-b-0 border-black my-4 bg-gray-100 rounded-md'>
-				<div className='space-y-4'>
+			<section className='space-y-3' aria-label='Customer reviews'>
+				<h2 className='text-lg font-bold text-slate-900'>Customer reviews</h2>
+				<div className='space-y-3'>
 					{reviewList.length === 0 ? (
-						<p className='text-center p-10 text-red-500 text-xl'>
-							No review available for this Product
+						<p className='rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500'>
+							No reviews yet. Be the first to share your experience.
 						</p>
 					) : (
-						reviewList.map((review) => (
+						reviewList.map((review, index) => (
 							<div
-								key={review.userId}
-								className='px-10 py-2 border-b border-gray-500 flex gap-4 items-center'
+								key={`${review.userId}-${review.date ?? index}`}
+								className='flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6'
 							>
-								<div className=''>
-									<CircleUserRound size={50} />
+								<div className='shrink-0 rounded-full bg-slate-100 p-2 text-slate-500'>
+									<CircleUserRound size={28} aria-hidden='true' />
 								</div>
-								<div className=' space-y-2'>
+								<div className='min-w-0 space-y-2'>
 									<UserReview rating={review.rating} />
-									<div className=' text-gray-500 text-xs'></div>
 									<ReviewDiffDate date={review.date} />
-									<p className='text-xl text-black/60'>{review.comment}</p>
+									<p className='break-words text-sm leading-6 text-slate-700'>{review.comment}</p>
 								</div>
-							</div>
+								</div>
 						))
 					)}
 				</div>
-			</div>
+			</section>
 		</div>
 	);
 };

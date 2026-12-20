@@ -1,6 +1,7 @@
 import SingleProductContainer from '@/components/productComponent/SingleProductContainer';
 import ReusableBanner from '@/components/reusableComponents/ReusableBanner';
 import { Metadata } from 'next';
+import { Product } from '@/src/types/productInterface';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -9,12 +10,19 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
 
-  const product = await fetch(`https://backend-house.vercel.app/furniture/products/${id}`).then(
-    (res) => res.json(),
-  );
-
-  const products = product?.product;
-  console.log("🚀 ~ page.tsx:17 ~ products:", products);
+  let products: Product | undefined;
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://backend-house.vercel.app';
+    const response = await fetch(`${baseUrl}/furniture/products/${id}`, {
+      next: { revalidate: 60 },
+    });
+    if (response.ok) {
+      const result = await response.json();
+      products = result?.product;
+    }
+  } catch (error) {
+    console.error('Unable to load product metadata:', error);
+  }
 
   if (!products) {
     return {
@@ -24,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${products.title} `,
+    title: `${products.title} | Luxe Furniture`,
     description: products.description,
     keywords: [
       products.category,
@@ -33,10 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'luxury furniture',
       'furniture',
       'modern furniture',
-      'luxury furniture',
       'home decor',
       'interior design',
     ],
+    openGraph: {
+      title: products.title,
+      description: products.description,
+      images: products.image ? [products.image] : undefined,
+      type: 'website',
+    },
   };
 }
 
@@ -44,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const id = (await params).id;
 
   return (
-    <div>
+    <div className='bg-stone-50'>
       <ReusableBanner />
       <SingleProductContainer id={id} />
     </div>

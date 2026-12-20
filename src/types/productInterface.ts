@@ -96,6 +96,7 @@ export interface ProductContextType {
   isFetching: boolean;
   isError: boolean;
   error: Error | null;
+  retryProducts: () => void;
   filters: ProductsParams;
   handleFilterChange: (
     key: keyof ProductsParams,

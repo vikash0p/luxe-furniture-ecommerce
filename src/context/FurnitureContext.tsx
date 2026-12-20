@@ -34,11 +34,12 @@ export const FurnitureProviderComponent = ({
 		urlParamsRef.current = new URLSearchParams(searchParams.toString());
 	}, [searchParams]);
 
-	const { data, isFetching, isError, error }: UseQueryResult<ProductResponse> =
+	const { data, isFetching, isError, error, refetch }: UseQueryResult<ProductResponse> =
 		useQuery({
 			queryKey: ['Product', filters],
 			queryFn: () => fetchFurnitureProduct(filters),
-			staleTime: 0,
+			staleTime: 30_000,
+			placeholderData: (previousData) => previousData,
 		});
 
 	const handleFilterChange = useCallback((
@@ -50,7 +51,10 @@ export const FurnitureProviderComponent = ({
 		const params = new URLSearchParams(urlParamsRef.current);
 
 		// If the value is present, set the key-value pair; otherwise, remove the key
-		if (value) {
+		const hasValue = Array.isArray(value)
+			? value.length > 0
+			: value !== '' && value !== 0;
+		if (hasValue) {
 			params.set(String(key), String(value));
 		} else {
 			params.delete(key);
@@ -63,6 +67,7 @@ export const FurnitureProviderComponent = ({
 
 	const resetFilters = () => {
 		setFilters({});
+		urlParamsRef.current = new URLSearchParams();
 		replace(pathname);
 	};
 
@@ -73,6 +78,9 @@ export const FurnitureProviderComponent = ({
 				isFetching,
 				isError,
 				error,
+				retryProducts: () => {
+					void refetch();
+				},
 				filters,
 				handleFilterChange,
 				resetFilters,

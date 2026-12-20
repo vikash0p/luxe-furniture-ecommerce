@@ -18,7 +18,7 @@ const AddToWishlist = ({ productId }: Props) => {
 	const { colors } = useAppSelector((state: RootState) => state.cart);
 
 	const [addItemToWishlist, { isLoading }] = useAddItemToWishlistMutation();
-	const { data: wishlistData } = useGetWishlistQuery(user?._id ?? '');
+	const { data: wishlistData } = useGetWishlistQuery(user?._id ?? '', { skip: !user });
 
 	const isDuplicate = wishlistData?.items?.some(
 		(item) => item.productId === productId && item.color === colors

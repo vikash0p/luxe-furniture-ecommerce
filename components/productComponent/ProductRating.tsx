@@ -26,13 +26,23 @@ const ProductRating = ({ review }: { review?: Review[] | undefined }) => {
 	});
 
 	return (
-		<div className='flex items-center   gap-1'>
-			<span className=' text-xl text-orange-500 flex'>{stars} </span>{' '}
-			<span className='text-sm text-custom-4'>
-				{' '}
-				({averageRating.toFixed(1)})
+		<a
+			href='#reviews'
+			className='inline-flex items-center gap-1.5 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+			aria-label={
+				review?.length
+					? `${averageRating.toFixed(1)} out of 5 from ${review.length} reviews. Read reviews.`
+					: 'No reviews yet. Be the first to review this product.'
+			}
+		>
+			<span className='flex text-lg text-amber-500' aria-hidden='true'>{stars}</span>
+			<span className='text-sm font-semibold text-slate-700'>
+				{review?.length ? averageRating.toFixed(1) : 'New'}
 			</span>
-		</div>
+			<span className='text-sm text-slate-500'>
+				({review?.length ? `${review.length} reviews` : 'Be the first to review'})
+			</span>
+		</a>
 	);
 };
 

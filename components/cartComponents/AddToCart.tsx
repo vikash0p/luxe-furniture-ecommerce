@@ -12,9 +12,10 @@ import { useRouter } from 'next/navigation';
 import BasePromiseButton from '@/components/utils-components/button-components/BasePromiseButton';
 interface AddToCartProps {
 	productId: string;
+	maxQuantity?: number;
 }
 
-const AddToCart = ({ productId }: AddToCartProps) => {
+const AddToCart = ({ productId, maxQuantity = 5 }: AddToCartProps) => {
 	const router = useRouter();
 	const dispatch = useAppDispatch();
 
@@ -22,7 +23,7 @@ const AddToCart = ({ productId }: AddToCartProps) => {
 	const { colors, quantity } = useAppSelector((state: RootState) => state.cart);
 
 	const [addItemToCart, { isLoading }] = useAddItemToCartMutation();
-	const { data: cartData } = useGetCartQuery(user?._id ?? '');
+	const { data: cartData } = useGetCartQuery(user?._id ?? '', { skip: !user });
 
 	const cartItem = cartData?.items?.find(
 		(item) => item.productId === productId
@@ -33,8 +34,9 @@ const AddToCart = ({ productId }: AddToCartProps) => {
 		isLoading ||
 		!colors ||
 		quantity <= 0 ||
-		(cartItem?.quantity ?? 0) >= 5 ||
-		totalCartQuantity >= 10;
+		quantity > maxQuantity ||
+		(cartItem?.quantity ?? 0) + quantity > 5 ||
+		totalCartQuantity + quantity > 10;
 
 	const handleAddToCart = async () => {
 		if (!user) {
@@ -66,7 +68,13 @@ const AddToCart = ({ productId }: AddToCartProps) => {
 		<>
 			<BasePromiseButton
 				onClick={handleAddToCart}
-				baseChildren={isLoading ? 'Adding...' : 'Add to Cart'}
+				baseChildren={
+					isLoading
+						? 'Adding...'
+						: maxQuantity < 1
+						? 'Out of stock'
+						: 'Add to Cart'
+				}
 				className={` flex-1 items-center  transition-opacity ${
 					isDisabled ? 'opacity-50 cursor-not-allowed' : ''
 				}`}

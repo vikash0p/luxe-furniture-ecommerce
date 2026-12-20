@@ -1,37 +1,26 @@
-"use client";
-import React from "react";
+import React from 'react';
 
-const LoadingSingleProduct = () => {
-  return (
-    <div className="animate-pulse p-4 space-y-6 max-w-6xl min-h-[532px] mx-auto border ">
-      {/* Image Skeleton */}
-      <div className="flex flex-col space-y-4 md:space-y-0 md:flex-row md:space-x-6 h-full">
-        <div className="flex-1">
-          <div className="bg-gray-300 h-[500px] w-full rounded-lg" />
-        </div>
-
-        <div className="space-y-4 flex-1">
-          <div className="bg-gray-300 h-10 w-3/4 rounded-lg" />
-          <div className="flex flex-col space-y-3">
-            {[...Array(7)].map((_, index) => (
-              <div key={index} className="bg-gray-300 h-8 w-72 rounded-lg" />
-            ))}
-          </div>
-
-          {/* Buttons */}
-          <div className="flex space-x-6">
-            {[...Array(2)].map((_, index) => (
-              <div key={index} className="bg-gray-300 h-10 w-32 rounded-lg" />
-            ))}
-          </div>
-
-          {/* Share Section */}
-          <div className="bg-gray-300 h-10 w-56 rounded-lg" />
-        </div>
-      </div>
-
-    </div>
-  );
-};
+const LoadingSingleProduct = () => (
+	<div className='mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8' role='status' aria-label='Loading product details'>
+		<div className='grid animate-pulse overflow-hidden rounded-3xl border border-slate-200 bg-white lg:grid-cols-2'>
+			<div className='aspect-square bg-stone-100 p-8'>
+				<div className='h-full w-full rounded-2xl bg-slate-200/70' />
+			</div>
+			<div className='space-y-6 p-6 sm:p-10'>
+				<div className='h-5 w-28 rounded bg-slate-100' />
+				<div className='h-10 w-4/5 rounded bg-slate-100' />
+				<div className='h-5 w-2/5 rounded bg-slate-100' />
+				<div className='h-24 rounded-xl bg-slate-100' />
+				<div className='h-8 w-1/3 rounded bg-slate-100' />
+				<div className='flex gap-3'>
+					<div className='h-10 w-10 rounded-full bg-slate-100' />
+					<div className='h-10 w-10 rounded-full bg-slate-100' />
+					<div className='h-10 w-10 rounded-full bg-slate-100' />
+				</div>
+				<div className='h-12 w-full rounded-md bg-slate-100' />
+			</div>
+		</div>
+	</div>
+);
 
 export default LoadingSingleProduct;

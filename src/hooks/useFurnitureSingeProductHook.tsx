@@ -9,10 +9,11 @@ const useFurnitureSingeProductHook = (id: string) => {
 		isError,
 		isFetching,
 		error,
+		refetch,
 	}: UseQueryResult<SingleProductResponse, Error> = useQuery({
 		queryKey: ['furnitureSingleProduct', id],
 		queryFn: () => fetchFurnitureSingleProduct(id),
-		staleTime: 0, // Ensures the data is always considered stale
+		staleTime: 60_000,
 	});
 
 	return {
@@ -20,6 +21,9 @@ const useFurnitureSingeProductHook = (id: string) => {
 		isError,
 		isFetching,
 		error,
+		retryProduct: () => {
+			void refetch();
+		},
 	};
 };
 
