@@ -7,7 +7,6 @@ import { useAppDispatch } from '@/reducer/hooks';
 import { logout as logoutAction } from '@/reducer/features/auth/authSlice';
 import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const LogoutButton = ({ className }: { className: string }) => {
 	const [logout, { isLoading }] = useLogoutMutation();
 	const router = useRouter();
@@ -32,9 +31,10 @@ const LogoutButton = ({ className }: { className: string }) => {
 
 	return (
 		<button
+			type='button'
 			onClick={handleLogout}
 			disabled={isLoading}
-			className='bg-red-500 text-white px-4 py-2 rounded w-full'
+			className={className}
 		>
 			{isLoading ? 'Logging out...' : 'Logout'}
 		</button>
