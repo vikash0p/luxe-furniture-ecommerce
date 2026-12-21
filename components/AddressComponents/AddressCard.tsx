@@ -1,9 +1,7 @@
 'use client';
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
-import React, { useEffect } from 'react';
-import { FiMapPin, FiPhone } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { MapPin, Phone } from 'lucide-react';
 import { Address } from '@/src/types/addressType';
 import { useAppDispatch } from '@/reducer/hooks';
 import { addAddress } from '@/reducer/features/address/addressSlice';
@@ -20,95 +18,70 @@ type Props = {
 const AddressCard = ({ address, isSelected, onSelect }: Props) => {
 	const dispatch = useAppDispatch();
 	const [chooseAddress, { isLoading }] = useChooseAddressMutation();
+	const [selectionError, setSelectionError] = useState('');
 
-	// Automatically select on first mount (once), only if not selected already
-	useEffect(() => {
-		if (!isSelected) {
-			handleAddressSelect(address._id);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []); // Empty deps to run once on mount
-
-	const handleAddressSelect = async (addressId: string) => {
-		if (isSelected) return;
+	const handleAddressSelect = async () => {
+		if (isSelected || isLoading) return;
+		setSelectionError('');
 
 		try {
-			await chooseAddress(addressId).unwrap();
+			await chooseAddress(address._id).unwrap();
 			dispatch(addAddress(address));
-			onSelect(addressId);
-		} catch (err) {
-			console.error('Failed to select address:', err);
-			ToastError('Failed to select address!');
+			onSelect(address._id);
+		} catch (error) {
+			console.error('Failed to select address:', error);
+			setSelectionError('Could not select this address. Please try again.');
+			ToastError('Failed to select address.');
 		}
 	};
 
 	return (
-		<AnimatePresence>
-			<motion.div
-				key={address._id}
-				layout
-				initial={{ opacity: 0, scale: 0.95 }}
-				animate={{ opacity: 1, scale: 1 }}
-				exit={{ opacity: 0, scale: 0.95 }}
-				transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-				whileHover={{
-					y: -4,
-					boxShadow: '0 12px 30px rgba(0, 0, 0, 0.06)',
-				}}
-				className={`relative border ${
-					isSelected ? 'border-pink-500' : 'border-gray-200'
-				} bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md`}
-			>
-				<div className='p-6 space-y-4'>
-					{/* Top Section */}
-					<div className='flex items-start gap-4'>
-						<div className='flex-1'>
-							<div className='flex items-center justify-between mb-2 px-3'>
-								<h3 className='text-base font-semibold text-gray-900'>
-									{address.name}
-								</h3>
-								<p className='text-sm text-black bg-pink-200 px-4 py-1 rounded-full'>
-									{address.addressType}
-								</p>
-							</div>
-							<div className='text-sm text-gray-600 mt-1 leading-snug space-y-0.5'>
-								<p className='flex items-start gap-1.5'>
-									<FiMapPin className='mt-0.5 text-gray-400' size={14} />
-									<span>{address.street}</span>
-								</p>
-								<p className='pl-5'>
-									{address.city}, {address.state}
-								</p>
-								<p className='pl-5'>
-									{address.postalCode}, {address.country}
-								</p>
-								<p className='flex items-start gap-1.5 font-medium pt-2'>
-									<FiPhone className='mt-0.5 text-gray-400' size={14} />
-									<span>{address.mobile}</span>
-								</p>
-							</div>
-						</div>
-					</div>
-
-					{/* Bottom Section */}
-					<div className='flex justify-between items-center pt-4 border-t border-gray-100'>
-						<label className='flex items-center gap-2 cursor-pointer'>
-							<input
-								type='radio'
-								name='selectedAddress'
-								checked={isSelected}
-								onChange={() => handleAddressSelect(address._id)}
-								className='accent-pink-600 w-4 h-4'
-								aria-label='Choose this address'
-								disabled={isLoading}
-							/>
-							<span className='text-sm text-gray-700'>Choose this address</span>
-						</label>
-						<AddressDelete addressId={address._id} />
-					</div>
+		<article
+			className={`rounded-2xl border bg-white p-5 shadow-sm transition-colors ${
+				isSelected ? 'border-primary ring-2 ring-primary/10' : 'border-slate-200 hover:border-slate-300'
+			}`}
+		>
+			<div className='flex items-start justify-between gap-3'>
+				<div className='min-w-0'>
+					<h2 className='truncate font-bold text-slate-950'>{address.name}</h2>
+					<span className='mt-2 inline-flex rounded-md bg-rose-50 px-2.5 py-1 text-xs font-semibold text-primary'>
+						{address.addressType || 'Address'}
+					</span>
 				</div>
-			</motion.div>
-		</AnimatePresence>
+				<input
+					type='radio'
+					name='selectedAddress'
+					checked={isSelected}
+					onChange={handleAddressSelect}
+					disabled={isLoading}
+					className='mt-1 h-4 w-4 accent-primary'
+					aria-label={`Choose ${address.addressType || 'delivery'} address for ${address.name}`}
+				/>
+			</div>
+
+			<div className='mt-4 space-y-2 text-sm leading-5 text-slate-600'>
+				<p className='flex items-start gap-2'>
+					<MapPin className='mt-0.5 h-4 w-4 shrink-0 text-slate-400' aria-hidden='true' />
+					<span>
+						{address.street}, {address.city}, {address.state} {address.postalCode}, {address.country}
+					</span>
+				</p>
+				<p className='flex items-center gap-2'>
+					<Phone className='h-4 w-4 shrink-0 text-slate-400' aria-hidden='true' />
+					<span>{address.mobile}</span>
+				</p>
+			</div>
+
+			<div className='mt-5 flex min-h-8 items-center justify-between border-t border-slate-100 pt-4'>
+				<p aria-live='polite' className='text-xs font-medium text-primary'>
+					{selectionError || (isSelected ? 'Selected for checkout' : '')}
+				</p>
+				<AddressDelete
+					addressId={address._id}
+					label={`${address.addressType || 'saved'} address for ${address.name}`}
+				/>
+			</div>
+		</article>
 	);
 };
 

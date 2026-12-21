@@ -1,53 +1,36 @@
-'use client';
-import { motion } from 'framer-motion';
-import { Link } from 'next-view-transitions';
-import React from 'react';
-import { FiChevronRight, FiPlus } from 'react-icons/fi';
-import { Address } from '@/reducer/types';
-const AddAddressButton = ({ address }: { address: Address[] | undefined }) => {
-	return (
-		<div className='py-10'>
-			<div>
-				<Link href={'/addAddress'} passHref>
-					<motion.div
-						whileHover={{ scale: 1.01 }}
-						whileTap={{ scale: 0.99 }}
-						className='border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-pink-300 hover:bg-pink-50/50 transition-all cursor-pointer mb-8'
-					>
-						<div className='flex flex-col items-center justify-center'>
-							<div className='bg-pink-100 p-3 rounded-full mb-3'>
-								<FiPlus className='text-pink-600' size={24} />
-							</div>
-							<h3 className='font-medium text-gray-900 mb-1'>
-								Add New Address
-							</h3>
-							<p className='text-sm text-gray-500'>
-								Save addresses for faster checkout
-							</p>
-						</div>
-					</motion.div>
-				</Link>
-			</div>
+import Link from 'next/link';
+import { ArrowRight, Plus } from 'lucide-react';
 
-			{address && (
-				<div className='mt-8 pt-6 border-t border-gray-200 flex justify-end'>
-					<motion.button
-						whileHover={{ scale: 1.02 }}
-						whileTap={{ scale: 0.98 }}
-						// disabled={!selectedAddress}
-						className={`px-8 py-3 rounded-xl font-medium text-white shadow-md transition-all ${
-							true
-								? 'bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-700 hover:to-pink-600'
-								: 'bg-gray-300 cursor-not-allowed'
-						}`}
-					>
-						<Link href={'/checkout'}> Proceed to Checkout</Link>
-						<FiChevronRight className='inline ml-1' size={18} />
-					</motion.button>
-				</div>
-			)}
-		</div>
-	);
-};
+const AddAddressButton = ({
+	hasSelectedAddress,
+}: {
+	hasSelectedAddress: boolean;
+}) => (
+	<div className='mt-6 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between'>
+		<Link
+			href='/addAddress'
+			className='flex min-h-24 items-center gap-4 rounded-2xl border border-dashed border-slate-300 bg-white p-5 transition-colors hover:border-primary/50 hover:bg-rose-50/40'
+		>
+			<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-primary'>
+				<Plus className='h-5 w-5' aria-hidden='true' />
+			</span>
+			<span>
+				<span className='block font-semibold text-slate-900'>Add a new address</span>
+				<span className='mt-1 block text-sm text-slate-500'>Save another delivery destination</span>
+			</span>
+		</Link>
+
+		{hasSelectedAddress ? (
+			<Link
+				href='/checkout'
+				className='inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-custom-1'
+			>
+				Continue to checkout <ArrowRight className='h-4 w-4' aria-hidden='true' />
+			</Link>
+		) : (
+			<p className='text-sm text-slate-500'>Select an address to continue to checkout.</p>
+		)}
+	</div>
+);
 
 export default AddAddressButton;

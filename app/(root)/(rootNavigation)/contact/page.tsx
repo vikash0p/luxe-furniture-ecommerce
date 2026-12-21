@@ -1,13 +1,8 @@
 import ContactContainer from '@/components/ContactComponents/ContactContainer';
-import { ContactMeta } from "@/src/meta/ContactMeta";
-import React from 'react';
-export const metadata=ContactMeta
-const Contact = () => {
-	return (
-		<>
-			<ContactContainer />
-		</>
-	);
-};
+import { ContactMeta } from '@/src/meta/ContactMeta';
+
+export const metadata = ContactMeta;
+
+const Contact = () => <ContactContainer />;
 
 export default Contact;

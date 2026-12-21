@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { CartItem } from './CartContainer';
+import type { CartItem } from '@/reducer/features/cart/cartApi';
 import { FiTrash2 } from 'react-icons/fi';
 import { useDeleteCartItemMutation } from '@/reducer/features/cart/cartApi';
 import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';

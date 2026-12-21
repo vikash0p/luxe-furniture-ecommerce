@@ -1,19 +1,30 @@
-import React from 'react';
+import type { ChangeEvent } from 'react';
 
 interface AddressInputProps {
 	label: string;
 	name: string;
 	type?: string;
 	value: string;
-	onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+	onChange: (event: ChangeEvent<HTMLInputElement>) => void;
 	placeholder?: string;
+	autoComplete?: string;
+	required?: boolean;
 }
 
-const AddressInput: React.FC<AddressInputProps> = ({label,name,type = 'text',value,onChange,placeholder,}) => (
+const AddressInput = ({
+	label,
+	name,
+	type = 'text',
+	value,
+	onChange,
+	placeholder,
+	autoComplete,
+	required = false,
+}: AddressInputProps) => (
 	<div>
 		<label
-      htmlFor={name}
-			className='mb-1 block text-sm font-medium text-gray-700'
+			htmlFor={name}
+			className='block text-sm font-semibold text-slate-800'
 		>
 			{label}
 		</label>
@@ -24,7 +35,9 @@ const AddressInput: React.FC<AddressInputProps> = ({label,name,type = 'text',val
 			value={value}
 			onChange={onChange}
 			placeholder={placeholder}
-			className='w-full rounded-md border border-gray-300 p-3 focus:border-indigo-500 focus:ring-indigo-500'
+			autoComplete={autoComplete}
+			required={required}
+			className='mt-2 w-full rounded-md border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10'
 		/>
 	</div>
 );

@@ -1,44 +1,50 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 import React from 'react';
 import { FiTrash2 } from 'react-icons/fi';
-import { cn } from '@/lib/utils'; // Optional: utility for class merging
+import { cn } from '@/lib/utils';
 import { useRemoveItemFromWishlistMutation } from '@/reducer/features/wishlist/wishlistApi';
 import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
+import { useAppSelector } from '@/reducer/hooks';
+import { RootState } from '@/reducer/store';
 
 const RemoveFromWishlist = ({ wishlistId }: { wishlistId: string }) => {
-	const [removeItemFromWishlist, { isLoading }] =
-		useRemoveItemFromWishlistMutation();
+  const userId = useAppSelector((state: RootState) => state.auth.user?._id);
+  const [removeItemFromWishlist, { isLoading }] = useRemoveItemFromWishlistMutation();
 
-	const RemoveWishlistHandler = async () => {
-		try {
-			await removeItemFromWishlist({ wishlistItemId: wishlistId }).unwrap();
+  const removeWishlistItem = async () => {
+    try {
+      await removeItemFromWishlist({
+        wishlistItemId: wishlistId,
+        userId,
+      }).unwrap();
 
-			ToastSuccess('Item removed from wishlist successfully.');
-		} catch (error) {
-			ToastError('Failed to remove item from wishlist');
-		}
-	};
-	return (
-		<button
-			type='button'
-			onClick={RemoveWishlistHandler}
-			disabled={isLoading}
-			className={cn(
-				'group p-2 rounded-full border bg-white   border-gray-200 shadow hover:bg-pink-100 hover:text-pink-600 transition-colors focus:outline-none focus:ring-2 focus:ring-pink-500',
-				'disabled:opacity-50 disabled:cursor-not-allowed'
-			)}
-			aria-label='Add wishlist item to cart'
-		>
-			{isLoading ? (
-				<div role='status' aria-label='Loading cart' className=''>
-					<div className='animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-pink-500'></div>
-				</div>
-			) : (
-				<FiTrash2 className='w-4 h-4  transition-transform group-hover:scale-110' />
-			)}
-		</button>
-	);
+      ToastSuccess('Item removed from wishlist successfully.');
+    } catch {
+      ToastError('Failed to remove item from wishlist');
+    }
+  };
+  return (
+    <button
+      type="button"
+      disabled={isLoading}
+      className={cn(
+        'group rounded-full border border-gray-200 bg-white p-2 shadow transition-colors hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500',
+        'disabled:cursor-not-allowed disabled:opacity-50',
+      )}
+      onClick={removeWishlistItem}
+      aria-label="Remove item from wishlist"
+      aria-busy={isLoading}
+    >
+      {isLoading ? (
+        <span role="status" aria-label="Removing item">
+          <span className="sr-only">Removing item</span>
+          <span className="block h-4 w-4 animate-spin rounded-full border-2 border-rose-500 border-t-transparent" />
+        </span>
+      ) : (
+        <FiTrash2 aria-hidden="true" className="h-4 w-4" />
+      )}
+    </button>
+  );
 };
 
 export default RemoveFromWishlist;

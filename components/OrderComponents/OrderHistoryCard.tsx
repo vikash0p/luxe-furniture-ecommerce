@@ -1,133 +1,105 @@
 'use client';
+
 import React from 'react';
-import {
-	Calendar,
-	Clock,
-	Package,
-	CreditCard,
-	ChevronDown,
-	ChevronUp,
-} from 'lucide-react';
-import { format } from 'date-fns';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar, Clock, Package, CreditCard, ChevronDown, ChevronUp } from 'lucide-react';
+import { format, isValid } from 'date-fns';
+import { Card, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import ExpandedOrderDetails from './ExpandedOrderDetails';
 import OrderHistoryFooter from './OrderHistoryFooter';
 import { OrderDetails } from '@/src/types/orderType';
-import BaseButton from '../utils-components/button-components/BaseButton';
 
 interface OrderHistoryCardProps {
-	order: OrderDetails;
-	expandedOrder: string | null;
-	toggleOrderExpand: (orderId: string) => void;
-	ratedItems: Record<string, number>;
-	handleRateItem: (itemId: string, rating: number) => void;
-	getStatusProgress: (status: string) => number;
+  order: OrderDetails;
+  expandedOrder: string | null;
+  toggleOrderExpand: (orderId: string) => void;
+  getStatusProgress: (status: string) => number;
 }
 
 const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
-	order,
-	expandedOrder,
-	toggleOrderExpand,
-	ratedItems,
-	handleRateItem,
-	getStatusProgress,
+  order,
+  expandedOrder,
+  toggleOrderExpand,
+  getStatusProgress,
 }) => {
-	const isExpanded = expandedOrder === order._id;
+  const isExpanded = expandedOrder === order._id;
+  const createdAt = new Date(order.createdAt);
+  const formattedDate = isValid(createdAt) ? format(createdAt, 'MMM dd, yyyy') : 'Date unavailable';
+  const formattedTime = isValid(createdAt) ? format(createdAt, 'h:mm a') : '';
 
-	return (
-		<Card
-			className='overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200'
-			key={order._id}
-		>
-			<CardHeader
-				className={`p-4 sm:p-6 cursor-pointer transition-colors ${
-					isExpanded ? 'bg-primary/5' : 'bg-gray-50 hover:bg-gray-100'
-				}`}
-				onClick={() => toggleOrderExpand(order._id)}
-			>
-				<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
-					<div className='flex-1'>
-						<div className='flex items-center gap-3'>
-							<CardTitle className='text-lg font-semibold'>
-								Order #{order._id.slice(-6).toUpperCase()}
-							</CardTitle>
-							{order.status === 'Delivered' && (
-								<Badge variant='default' className='animate-pulse'>
-									New
-								</Badge>
-							)}
-						</div>
-						<div className='flex items-center gap-4 mt-2 text-sm text-gray-600'>
-							<div className='flex items-center gap-1'>
-								<Calendar className='h-4 w-4' />
-								<span>{format(new Date(order.createdAt), 'MMM dd, yyyy')}</span>
-							</div>
-							<div className='flex items-center gap-1'>
-								<Clock className='h-4 w-4' />
-								<span>{format(new Date(order.createdAt), 'h:mm a')}</span>
-							</div>
-						</div>
-					</div>
+  return (
+    <Card className="overflow-hidden border border-gray-200 shadow-sm">
+      <CardHeader className="p-0">
+        <button
+          type="button"
+          onClick={() => toggleOrderExpand(order._id)}
+          aria-expanded={isExpanded}
+          aria-controls={`order-details-${order._id}`}
+          className={`flex w-full flex-col gap-4 p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 sm:p-6 md:flex-row md:items-center md:justify-between ${
+            isExpanded ? 'bg-rose-50/60' : 'bg-gray-50 hover:bg-gray-100'
+          }`}
+        >
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-base font-semibold sm:text-lg">
+                Order #{order._id.slice(-6).toUpperCase()}
+              </span>
+              <Badge
+                variant={
+                  order.status === 'Delivered'
+                    ? 'default'
+                    : order.status === 'Cancelled'
+                      ? 'destructive'
+                      : 'secondary'
+                }
+              >
+                {order.status}
+              </Badge>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+              <span className="inline-flex items-center gap-1">
+                <Calendar aria-hidden="true" className="h-4 w-4" />
+                {formattedDate}
+              </span>
+              {formattedTime && (
+                <span className="inline-flex items-center gap-1">
+                  <Clock aria-hidden="true" className="h-4 w-4" />
+                  {formattedTime}
+                </span>
+              )}
+            </div>
+          </div>
 
-					<div className='flex flex-wrap gap-3'>
-						<Badge variant='outline' className='flex items-center gap-1'>
-							<Package className='h-4 w-4' />
-							<span>
-								{order.items.length}{' '}
-								{order.items.length === 1 ? 'item' : 'items'}
-							</span>
-						</Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="flex items-center gap-1">
+              <Package aria-hidden="true" className="h-4 w-4" />
+              {order.items.length} {order.items.length === 1 ? 'item' : 'items'}
+            </Badge>
+            <Badge variant="outline" className="flex items-center gap-1">
+              <CreditCard aria-hidden="true" className="h-4 w-4" />
+              {order.paymentMethod}
+            </Badge>
+            <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-rose-700 md:ml-0">
+              {isExpanded ? 'Hide details' : 'View details'}
+              {isExpanded ? (
+                <ChevronUp aria-hidden="true" className="h-4 w-4" />
+              ) : (
+                <ChevronDown aria-hidden="true" className="h-4 w-4" />
+              )}
+            </span>
+          </div>
+        </button>
+      </CardHeader>
 
-						<Badge
-							variant={
-								order.status === 'Delivered'
-									? 'default'
-									: order.status === 'Cancelled'
-									? 'destructive'
-									: 'secondary'
-							}
-						>
-							{order.status}
-						</Badge>
+      <div id={`order-details-${order._id}`} hidden={!isExpanded}>
+        {isExpanded && <ExpandedOrderDetails order={order} getStatusProgress={getStatusProgress} />}
+      </div>
 
-						<Badge variant='outline' className='flex items-center gap-1'>
-							<CreditCard className='h-4 w-4' />
-							<span>{order.paymentMethod}</span>
-						</Badge>
-
-						<BaseButton
-							variant='ghost'
-							size='icon'
-							className='h-8 w-8'
-							type='button'
-							baseChildren={
-								isExpanded ? (
-									<ChevronUp className='h-4 w-4' />
-								) : (
-									<ChevronDown className='h-4 w-4' />
-								)
-							}
-							ariaLabel='Toggle order details'
-						/>
-					</div>
-				</div>
-			</CardHeader>
-
-			{isExpanded && (
-				<ExpandedOrderDetails
-					order={order}
-					ratedItems={ratedItems}
-					handleRateItem={handleRateItem}
-					getStatusProgress={getStatusProgress}
-				/>
-			)}
-
-			<Separator />
-			<OrderHistoryFooter status={order.status} amount={order.totalAmount} />
-		</Card>
-	);
+      <Separator />
+      <OrderHistoryFooter status={order.status} amount={order.totalAmount} />
+    </Card>
+  );
 };
 
 export default OrderHistoryCard;

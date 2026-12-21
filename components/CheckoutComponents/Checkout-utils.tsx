@@ -1,4 +1,4 @@
-import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
+import { ToastError,ToastSuccess  } from '@/src/utils/ReactToastify';
 import { CardDetails, UpiDetails } from './Checkout-types';
 
 export const validateCard = (cardDetails: CardDetails | undefined): boolean => {
@@ -55,7 +55,7 @@ export const processPayment = async (
 		// 2. Handle the response
 		// 3. Return success/failure
 
-		ToastSuccess(`Payment via ${paymentMethod} processed successfully`);
+	ToastSuccess(`Payment via ${paymentMethod} processed successfully`);
 		return true;
 	} catch (error) {
 		console.error('Payment processing error:', error);

@@ -14,7 +14,7 @@ const RegisterForm: React.FC = () => {
 		password: '',
 	});
 	const router = useRouter();
-	const [register, { isLoading }] = useRegisterMutation();
+	const [register, { isLoading, isError }] = useRegisterMutation();
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = e.target;
@@ -48,71 +48,95 @@ const RegisterForm: React.FC = () => {
 	};
 
 	return (
-		<div className='max-w-md mx-auto my-10 p-8 border border-gray-300 rounded-lg shadow-lg'>
-			<h2 className='text-2xl font-bold text-center mb-6'>Register</h2>
+		<section className='w-full max-w-5xl overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xl shadow-stone-900/5'>
+			<div className='grid md:grid-cols-[0.9fr_1.1fr]'>
+				<div className='relative flex min-h-56 flex-col justify-between overflow-hidden bg-stone-900 p-8 text-white sm:p-10 md:min-h-[38rem]'>
+					<div aria-hidden='true' className='absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10' />
+					<div aria-hidden='true' className='absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10' />
+					<p className='relative text-sm font-semibold uppercase tracking-[0.28em] text-rose-200'>Luxe Furniture</p>
+					<div className='relative max-w-sm py-8'>
+						<p className='mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-stone-300'>A space of your own</p>
+						<p className='font-serif text-4xl leading-tight sm:text-5xl'>Find your feel for home.</p>
+						<p className='mt-5 max-w-xs leading-7 text-stone-300'>Create an account to make your furniture journey a little more personal.</p>
+					</div>
+					<p className='relative text-sm text-stone-400'>Considered design. Made for living.</p>
+				</div>
 
-			<form onSubmit={handleSubmit} className='space-y-4'>
-				{/* Name Field */}
-				<ReusableInputField
-					name='name'
-					id='name'
-					type='text'
-					label='Name'
-					value={formData.name}
-					onChange={handleChange}
-				/>
+				<div className='p-6 sm:p-10 md:p-12'>
+					<div className='mb-8'>
+						<p className='mb-2 text-sm font-medium text-rose-800'>Join our community</p>
+						<h1 className='font-serif text-3xl text-stone-900 sm:text-4xl'>Create your account</h1>
+						<p className='mt-3 text-sm leading-6 text-stone-600'>A few details are all we need to get started.</p>
+					</div>
 
-				{/* Email Field */}
-				<ReusableInputField
-					name='email'
-					id='email'
-					type='email'
-					label='Email'
-					value={formData.email}
-					onChange={handleChange}
-				/>
+					{isError && (
+						<p role='alert' className='mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800'>
+							We couldn’t create your account. Please check your details and try again.
+						</p>
+					)}
 
-				{/* Phone Field */}
-				<ReusableInputField
-					name='phone'
-					id='phone'
-					type='text'
-					label='Phone'
-					value={formData.phone}
-					onChange={handleChange}
-				/>
+					<form onSubmit={handleSubmit} className='space-y-5' aria-busy={isLoading}>
+						<ReusableInputField
+							name='name'
+							id='name'
+							type='text'
+							label='Full name'
+							autoComplete='name'
+							value={formData.name}
+							onChange={handleChange}
+						/>
 
-				{/* Password Field */}
-				<ReusableInputField
-					name='password'
-					id='password'
-					type='password'
-					label='Password'
-					value={formData.password}
-					onChange={handleChange}
-				/>
+						<ReusableInputField
+							name='email'
+							id='email'
+							type='email'
+							label='Email address'
+							autoComplete='email'
+							value={formData.email}
+							onChange={handleChange}
+						/>
 
-				{/* Submit Button */}
-				<button
-					type='submit'
-					className={`w-full bg-indigo-600 text-white py-2 rounded-lg transition duration-200 ${
-						isLoading ? 'cursor-not-allowed opacity-50' : 'hover:bg-indigo-700'
-					}`}
-					disabled={isLoading}
-					aria-busy={isLoading}
-				>
-					{isLoading ? 'Registering...' : 'Register'}
-				</button>
-			</form>
+						<ReusableInputField
+							name='phone'
+							id='phone'
+							type='tel'
+							label='Phone number'
+							autoComplete='tel'
+							inputMode='tel'
+							value={formData.phone}
+							onChange={handleChange}
+						/>
 
-			{/* Login Link */}
-			<p className='text-center text-gray-600 mt-4'>
-				Already have an account?{' '}
-				<Link href='/login'>
-					<span className='text-indigo-600 hover:underline'>Go to Login</span>
-				</Link>
-			</p>
-		</div>
+						<ReusableInputField
+							name='password'
+							id='password'
+							type='password'
+							label='Password'
+							autoComplete='new-password'
+							value={formData.password}
+							onChange={handleChange}
+						/>
+
+						<button
+							type='submit'
+							className='flex w-full items-center justify-center rounded-xl bg-rose-900 px-5 py-3.5 font-semibold text-white transition-colors hover:bg-rose-950 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900'
+							disabled={isLoading}
+							aria-busy={isLoading}
+						>
+							{isLoading ? 'Creating account…' : 'Create account'}
+						</button>
+						{isLoading && <p role='status' className='text-center text-sm text-stone-600'>Creating your account…</p>}
+					</form>
+
+					<p className='mt-7 text-center text-sm text-stone-600'>
+						Already have an account?{' '}
+						<Link href='/login' className='font-semibold text-rose-900 underline-offset-4 hover:underline'>
+							Sign in
+						</Link>
+					</p>
+				</div>
+			</div>
+		</section>
 	);
 };
 

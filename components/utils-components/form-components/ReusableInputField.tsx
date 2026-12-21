@@ -5,15 +5,29 @@ interface InputFieldProps {
   type: string;
   label: string;
   value: string;
-  name:string ;
+  name: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
+  autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
 }
 
-const ReusableInputField: React.FC<InputFieldProps> = ({ id, type, label, value,name, onChange, required = true,}) => {
+const ReusableInputField: React.FC<InputFieldProps> = ({
+  id,
+  type,
+  label,
+  value,
+  name,
+  onChange,
+  required = true,
+  autoComplete,
+  inputMode,
+}) => {
   return (
-    <div>
-      <label htmlFor={id} className="block text-gray-700"> {label} </label>
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium text-stone-800">
+        {label}
+      </label>
       <input
         type={type}
         id={id}
@@ -21,7 +35,9 @@ const ReusableInputField: React.FC<InputFieldProps> = ({ id, type, label, value,
         name={name}
         onChange={onChange}
         required={required}
-        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500"
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 shadow-sm transition placeholder:text-stone-400 hover:border-stone-400 focus:border-rose-800 focus:outline-none focus:ring-4 focus:ring-rose-900/10"
       />
     </div>
   );

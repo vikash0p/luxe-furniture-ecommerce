@@ -1,18 +1,21 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-interface CartItem {
+export interface CartItem {
 	id: string;
 	productId: string;
 	title: string;
 	image: string;
 	color: string;
+	availableColors?: string[];
 	quantity: number;
 	price: number;
 	total: number;
+	originalPrice?: number;
+	discount?: number;
 }
 
-interface CartResponse {
-cartId: string;
+export interface CartResponse {
+	cartId: string;
 	userId: string;
 	items: CartItem[];
 	totalQuantity: number;

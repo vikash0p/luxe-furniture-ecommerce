@@ -1,164 +1,122 @@
 'use client';
-import React from 'react';
-import { CheckCircle, Clock, ArrowRight, ShoppingBag } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+
+import { ArrowRight, CheckCircle, Clock, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
+import { format, isValid } from 'date-fns';
 import { useViewOrderDetails } from '@/src/hooks/useViewOrderDetails';
-import { format } from 'date-fns';
-import { motion } from 'framer-motion';
-import BaseButton from '../utils-components/button-components/BaseButton';
 import LoadingOrderSuccess from '../utils-components/loading-components/LoadingOrderSuccess';
 import ErrorOrderSuccess from '../utils-components/error-components/ErrorOrderSuccess';
-import { containerVariants,itemVariants } from "@/src/animation/orderSuccess.animation";
 
 const OrderSuccessCard = () => {
 	const { error, isLoading, order } = useViewOrderDetails();
-	const router = useRouter();
-
-
 
 	if (isLoading) {
 		return <LoadingOrderSuccess />;
 	}
 
-	if (error) {
+	if (error || !order) {
 		return <ErrorOrderSuccess />;
 	}
 
+	const createdAt = new Date(order.createdAt);
+	const formattedDate = isValid(createdAt)
+		? format(createdAt, 'MMM d, yyyy · h:mm a')
+		: 'Date unavailable';
+
 	return (
-		<motion.div
-			initial='hidden'
-			animate='visible'
-			variants={containerVariants}
-			className='min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4'
-		>
-			<motion.div
-				variants={itemVariants}
-				className='w-full max-w-lg bg-white rounded-2xl shadow-lg overflow-hidden p-8'
-			>
-				<motion.div
-					variants={itemVariants}
-					className='flex justify-center mb-6'
-				>
-					<div className='relative'>
-						<div className='absolute inset-0 bg-green-200 rounded-full blur-md opacity-75 animate-pulse'></div>
-						<div className='relative bg-green-100 p-5 rounded-full'>
-							<CheckCircle className='h-16 w-16 text-green-600' />
-						</div>
+		<section className='flex min-h-[65vh] items-center justify-center bg-stone-50 px-4 py-10 sm:px-6'>
+			<div className='w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8'>
+				<div className='flex flex-col items-center text-center'>
+					<div className='flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-700'>
+						<CheckCircle className='h-9 w-9' aria-hidden='true' />
 					</div>
-				</motion.div>
+					<p className='mt-5 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700'>
+						Order received
+					</p>
+					<h1 className='mt-2 text-3xl font-bold tracking-tight text-slate-950'>
+						Thank you for your order
+					</h1>
+					<p className='mt-2 max-w-lg text-sm leading-6 text-slate-600'>
+						Your order details are ready below. You can review its status from your account.
+					</p>
+				</div>
 
-				<motion.h1
-					variants={itemVariants}
-					className='text-3xl font-bold text-gray-800 mb-3 text-center'
-				>
-					Order Confirmed!
-				</motion.h1>
-
-				<motion.p
-					variants={itemVariants}
-					className='text-gray-600 mb-8 text-center max-w-md mx-auto'
-				>
-					Thank you for your purchase. We have sent a confirmation email with
-					all the details.
-				</motion.p>
-
-				<motion.div
-					variants={itemVariants}
-					className='bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8 space-y-4'
-				>
-					<div className='flex items-center justify-between'>
-						<span className='text-gray-500'>Order Number</span>
-						<span className='font-medium text-gray-800'>
-							#{order?._id.slice(-8).toUpperCase()}
+				<div className='mt-7 space-y-4 rounded-2xl border border-slate-200 bg-stone-50 p-4 sm:p-6'>
+					<div className='flex flex-wrap items-center justify-between gap-2 text-sm'>
+						<span className='text-slate-500'>Order number</span>
+						<span className='font-semibold text-slate-900'>#{order._id.slice(-8).toUpperCase()}</span>
+					</div>
+					<div className='flex flex-wrap items-center justify-between gap-2 text-sm'>
+						<span className='text-slate-500'>Date</span>
+						<span className='inline-flex items-center gap-2 font-medium text-slate-800'>
+							<Clock className='h-4 w-4 text-slate-500' aria-hidden='true' />
+							{formattedDate}
+						</span>
+					</div>
+					<div className='flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4'>
+						<span className='text-sm text-slate-500'>Order total</span>
+						<span className='text-lg font-bold text-slate-950'>
+							${order.totalAmount.toLocaleString('en-IN', {
+								minimumFractionDigits: 2,
+								maximumFractionDigits: 2,
+							})}
 						</span>
 					</div>
 
-					<div className='flex items-center justify-between'>
-						<span className='text-gray-500'>Date & Time</span>
-						<div className='flex items-center gap-2 text-gray-800'>
-							<Clock className='h-4 w-4 text-gray-500' />
-							{order && order.createdAt
-								? format(new Date(order.createdAt), 'MMM d, yyyy · h:mm a')
-								: 'N/A'}
-						</div>
-					</div>
-
-					<div className='flex items-center justify-between'>
-						<span className='text-gray-500'>Total Amount</span>
-						<span className='font-semibold text-lg text-green-600'>
-							${order?.totalAmount?.toLocaleString('en-IN')}
-						</span>
-					</div>
-
-					{order?.items?.length && (
-						<div className='pt-4 border-t border-gray-200'>
-							<div className='text-gray-500 mb-2'>Items Ordered</div>
-							<div className='space-y-2'>
-								{order.items.map((item) => (
+					{order.items.length > 0 && (
+						<div className='border-t border-slate-200 pt-4'>
+							<h2 className='mb-3 text-sm font-semibold text-slate-800'>Items ordered</h2>
+							<div className='space-y-3'>
+								{order.items.slice(0, 2).map((item) => (
 									<div key={item._id} className='flex items-center gap-3'>
-										<div className='bg-gray-200 rounded-md w-10 h-10 flex items-center justify-center'>
-											<ShoppingBag className='h-4 w-4 text-gray-600' />
+										<div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-slate-500'>
+											<ShoppingBag className='h-4 w-4' aria-hidden='true' />
 										</div>
-										<div className='flex-1 truncate'>
-											<div className='text-sm font-medium text-gray-800 truncate'>
-												{item?._id}
-											</div>
-											<div className='text-xs text-gray-500'>
-												Qty: {item.quantity}
-											</div>
+										<div className='min-w-0 flex-1'>
+											<p className='truncate text-sm font-medium text-slate-900'>{item.productId.title}</p>
+											<p className='text-xs text-slate-500'>Quantity: {item.quantity}</p>
 										</div>
-										<div className='text-sm font-medium'>
-											${item.price.toLocaleString('en-IN')}
-										</div>
+										<p className='shrink-0 text-sm font-semibold text-slate-800'>
+											${(item.price * item.quantity).toLocaleString('en-IN', {
+												minimumFractionDigits: 2,
+												maximumFractionDigits: 2,
+											})}
+										</p>
 									</div>
 								))}
 								{order.items.length > 2 && (
-									<div className='text-sm text-gray-500 text-center pt-2'>
-										+{order.items.length - 2} more items
-									</div>
+									<p className='pt-1 text-center text-xs text-slate-500'>
+										And {order.items.length - 2} more {order.items.length - 2 === 1 ? 'item' : 'items'}
+									</p>
 								)}
 							</div>
 						</div>
 					)}
-				</motion.div>
+				</div>
 
-				<motion.div variants={itemVariants} className='flex flex-col space-y-4'>
-					<BaseButton
-						type='button'
-						onClick={() => router.push('/view-order-details')}
-						className='w-full bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white shadow-lg transition-all duration-300 transform hover:scale-[1.02]'
-						baseChildren={
-							<>
-								View Full Order Details
-								<ArrowRight className='ml-2 h-4 w-4' />
-							</>
-						}
-						ariaLabel='View Full Order Details Button'
-					/>
-
-					<Link href='/' passHref>
-						<BaseButton
-							type='button'
-							variant='outline'
-							className='w-full border-gray-300 hover:bg-gray-50 hover:border-gray-400 transition-all'
-							baseChildren='Continue Shopping'
-							ariaLabel='Continue Shopping Button'
-						/>
+				<div className='mt-6 grid gap-3 sm:grid-cols-2'>
+					<Link
+						href='/view-order-details'
+						className='inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-custom-1'
+					>
+						View order details <ArrowRight className='h-4 w-4' aria-hidden='true' />
 					</Link>
-				</motion.div>
+					<Link
+						href='/'
+						className='inline-flex h-12 items-center justify-center rounded-md border border-slate-200 px-5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50'
+					>
+						Continue shopping
+					</Link>
+				</div>
 
-				<motion.div
-					variants={itemVariants}
-					className='mt-6 text-center text-sm text-gray-500'
-				>
+				<p className='mt-6 text-center text-sm text-slate-500'>
 					Need help?{' '}
-					<Link href='/contact' className='text-green-600 hover:underline'>
+					<Link href='/contact' className='font-semibold text-primary hover:underline'>
 						Contact us
 					</Link>
-				</motion.div>
-			</motion.div>
-		</motion.div>
+				</p>
+			</div>
+		</section>
 	);
 };
 

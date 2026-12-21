@@ -1,56 +1,47 @@
-export const FAQSection = () => {
-	const faqs = [
-		{
-			question: 'What is your return policy?',
-			answer:
-				'We offer a 30-day return policy for unused furniture in original condition.',
-		},
-		{
-			question: 'Do you offer international shipping?',
-			answer: 'Yes, we ship worldwide with various delivery options.',
-		},
-	];
+import { ChevronDown } from 'lucide-react';
 
-	return (
-		<section
-			aria-labelledby='faq-heading'
-			className=' bg-white p-8 rounded-lg shadow-lg'
-		>
-			<h2 id='faq-heading' className='text-3xl font-bold text-gray-900 mb-8'>
-				Frequently Asked Questions
-			</h2>
+const faqs = [
+	{
+		question: 'How can I speak with the Luxe Furniture team?',
+		answer:
+			'Call +91 98765 43210 or email contact@luxefurniturefaridabad.com. You can also use the message form on this page to open an email with your details.',
+	},
+	{
+		question: 'Can I ask about a specific product?',
+		answer:
+			'Yes. Choose “Product question” in the form and include the product name or page link along with what you would like to know.',
+	},
+	{
+		question: 'What should I include with an order question?',
+		answer:
+			'Include your order reference and a short description of the help you need. Please do not include payment details or passwords.',
+	},
+	{
+		question: 'Where is Luxe Furniture based?',
+		answer:
+			'Luxe Furniture is based in Faridabad, Haryana. Contact the team for location details before planning a visit.',
+	},
+];
 
-			<div className='space-y-4'>
-				{faqs.map((faq, index) => (
-					<div
-						key={index}
-						className='border border-gray-200 rounded-lg transition-all duration-200 hover:shadow-md'
-					>
-						<details className='group'>
-							<summary className='flex justify-between items-center p-4 cursor-pointer list-none'>
-								<span className='font-medium text-gray-900 group-hover:text-blue-600'>
-									{faq.question}
-								</span>
-								<span className='ml-2 text-gray-500 group-open:rotate-180 transform transition-transform'>
-									<svg
-										xmlns='http://www.w3.org/2000/svg'
-										className='h-5 w-5'
-										viewBox='0 0 20 20'
-										fill='currentColor'
-									>
-										<path
-											fillRule='evenodd'
-											d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z'
-											clipRule='evenodd'
-										/>
-									</svg>
-								</span>
-							</summary>
-							<div className='px-4 pb-4 pt-2 text-gray-700'>{faq.answer}</div>
-						</details>
-					</div>
-				))}
-			</div>
-		</section>
-	);
-};
+export const FAQSection = () => (
+	<section aria-labelledby='faq-heading'>
+		<p className='text-xs font-bold uppercase tracking-[0.18em] text-primary'>Quick answers</p>
+		<h2 id='faq-heading' className='mt-2 text-2xl font-bold tracking-tight text-slate-950'>
+			Frequently asked questions
+		</h2>
+		<div className='mt-6 divide-y divide-slate-200'>
+			{faqs.map((faq) => (
+				<details key={faq.question} className='group py-4 first:pt-0 last:pb-0'>
+					<summary className='flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-slate-900 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'>
+						{faq.question}
+						<ChevronDown
+							className='h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180'
+							aria-hidden='true'
+						/>
+					</summary>
+					<p className='mt-3 pr-7 text-sm leading-6 text-slate-600'>{faq.answer}</p>
+				</details>
+			))}
+		</div>
+	</section>
+);

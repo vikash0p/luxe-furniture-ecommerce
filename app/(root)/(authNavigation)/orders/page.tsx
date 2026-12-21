@@ -1,8 +1,8 @@
 import OrderContainer from '@/components/OrderComponents/OrderContainer';
-import { OrderSuccessMeta } from '@/src/meta/OrderSuccessMeta';
+import { OrdersMeta } from '@/src/meta/OrdersMeta';
 import React from 'react';
 
-export const metadata = OrderSuccessMeta;
+export const metadata = OrdersMeta;
 const Order = () => {
   return <OrderContainer />;
 };

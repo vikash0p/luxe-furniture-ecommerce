@@ -1,123 +1,97 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import { FiPlus, FiMinus, FiCheck } from 'react-icons/fi';
-import { CartItem } from './CartContainer';
+
+import { useEffect, useState } from 'react';
+import { Check, Minus, Plus } from 'lucide-react';
+import type { CartItem } from '@/reducer/features/cart/cartApi';
 import { useUpdateCartItemMutation } from '@/reducer/features/cart/cartApi';
 import { ToastError, ToastSuccess } from '@/src/utils/ReactToastify';
-import { debounce } from 'lodash';
+
+const MAX_QUANTITY = 5;
 
 const UpdateQuantity = ({ item }: { item: CartItem }) => {
 	const [quantity, setQuantity] = useState(item.quantity);
-	const [isEditing, setIsEditing] = useState(false);
 	const [updateCartItem, { isLoading }] = useUpdateCartItemMutation();
 
-	// Debounce the save function to prevent rapid API calls
-	const debouncedSave = debounce(async (qty: number) => {
-		try {
-			await updateCartItem({ cartItemId: item.id, quantity: qty }).unwrap();
-			ToastSuccess('Quantity updated successfully');
-			setIsEditing(false);
-		} catch (error) {
-			console.error('Update error:', error);
-			ToastError('Failed to update quantity');
-			setQuantity(item.quantity); // Revert on error
-		}
-	}, 500);
-
-	// Auto-save when quantity changes after a delay
 	useEffect(() => {
-		if (quantity !== item.quantity && !isEditing) {
-			setIsEditing(true);
-		}
-	}, [quantity, item.quantity, isEditing]);
+		setQuantity(item.quantity);
+	}, [item.quantity]);
 
-	// Handle manual save
-	const handleSave = () => {
-		debouncedSave(quantity);
-	};
-
-	// Handle increment with validation
-	const increment = () => {
-		if (quantity < 5) {
-			// Set reasonable max limit
-			setQuantity((prev) => prev + 1);
+	const updateQuantity = async () => {
+		if (quantity === item.quantity || isLoading) return;
+		try {
+			await updateCartItem({ cartItemId: item.id, quantity }).unwrap();
+			ToastSuccess('Cart quantity updated.');
+		} catch (error) {
+			console.error('Update cart quantity error:', error);
+			ToastError('Could not update quantity. Please try again.');
+			setQuantity(item.quantity);
 		}
 	};
 
-	// Handle decrement with validation
-	const decrement = () => {
-		if (quantity > 1) {
-			setQuantity((prev) => prev - 1);
+	const handleChange = (value: string) => {
+		const nextQuantity = Number(value);
+		if (
+			Number.isInteger(nextQuantity) &&
+			nextQuantity >= 1 &&
+			nextQuantity <= MAX_QUANTITY
+		) {
+			setQuantity(nextQuantity);
 		}
 	};
 
-	// Handle direct input changes
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const value = parseInt(e.target.value);
-		if (!isNaN(value) && value >= 1 && value <= 5) {
-			setQuantity(value);
-		}
-	};
+	const isDirty = quantity !== item.quantity;
 
 	return (
 		<div className='flex items-center gap-2'>
 			<div
-				className='flex items-center border border-gray-200 rounded-lg'
+				className='flex h-10 items-center overflow-hidden rounded-md border border-slate-200'
 				role='group'
 				aria-label={`Quantity controls for ${item.title}`}
 			>
 				<button
 					type='button'
-					aria-label={`Decrease quantity`}
-					className='px-3 py-1 text-gray-600 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
-					onClick={decrement}
+					aria-label={`Decrease ${item.title} quantity`}
+					onClick={() => setQuantity((current) => Math.max(1, current - 1))}
 					disabled={quantity <= 1 || isLoading}
+					className='flex h-full w-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40'
 				>
-					<FiMinus size={16} />
+					<Minus className='h-4 w-4' aria-hidden='true' />
 				</button>
-
 				<input
 					type='number'
-					min='1'
-					max='5'
+					min={1}
+					max={MAX_QUANTITY}
 					value={quantity}
-					onChange={handleChange}
-					className='w-12 px-2 py-1 text-center border-0 focus:ring-2 focus:ring-indigo-500 rounded'
-					aria-label='Item quantity'
+					onChange={(event) => handleChange(event.target.value)}
+					aria-label={`${item.title} quantity`}
 					disabled={isLoading}
+					className='h-full w-12 border-x border-slate-200 text-center text-sm font-semibold text-slate-900 outline-none focus:bg-rose-50/50'
 				/>
-
 				<button
 					type='button'
-					aria-label={`Increase quantity`}
-					className='px-3 py-1 text-gray-600 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
-					onClick={increment}
-					disabled={quantity >= 5 || isLoading}
+					aria-label={`Increase ${item.title} quantity`}
+					onClick={() => setQuantity((current) => Math.min(MAX_QUANTITY, current + 1))}
+					disabled={quantity >= MAX_QUANTITY || isLoading}
+					className='flex h-full w-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40'
 				>
-					<FiPlus size={16} />
+					<Plus className='h-4 w-4' aria-hidden='true' />
 				</button>
 			</div>
 
-			{isEditing && (
+			{isDirty && (
 				<button
 					type='button'
-					onClick={handleSave}
+					onClick={updateQuantity}
 					disabled={isLoading}
-					className='px-2 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors flex items-center gap-1'
-					aria-label='Save quantity'
+					className='inline-flex h-10 items-center gap-1.5 rounded-md bg-slate-950 px-3 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60'
+					aria-label={`Save quantity for ${item.title}`}
 				>
-					{isLoading ? (
-						<span className='inline-block h-4 w-4 animate-spin rounded-full border-2 border-solid border-white border-r-transparent'></span>
-					) : (
-						<>
-							<FiCheck size={14} />
-							<span className='text-sm'>Save</span>
-						</>
-					)}
+					<Check className='h-3.5 w-3.5' aria-hidden='true' />
+					{isLoading ? 'Saving…' : 'Save'}
 				</button>
 			)}
 		</div>
 	);
 };
 
-export default React.memo(UpdateQuantity);
+export default UpdateQuantity;
